@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hub for Anki | Medic Hero</title>
+<meta name="description" content="An Anki add-on that turns flashcards into a game: dashboard, RAG checklist, boss questions, topic memes and an Ask Anki tutor. £5, all proceeds to charity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<script>
+/* The two things to fill in. Leave BUY empty and the buttons say "On sale soon". */
+const BUY = "https://payhip.com/b/plTer";      // your Payhip product link, e.g. https://payhip.com/b/XXXXX
+const CHARITY = "UK air ambulance charities and humanitarian aid charities";  // the charity's name, e.g. "Médecins Sans Frontières UK"
+</script>
+<style>
+:root{color-scheme:light;--paper:#FFFFFF;--wash:#F1F3FA;--ink:#0F0E24;--ink-soft:#55546B;--line:#DDE0EC;--marquee:#FFB800;--cobalt:#2B3BFF;
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--read:"Newsreader",Georgia,"Times New Roman",serif;--r-screen:22px;--r-poster:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-stretch:80%;font-weight:800;line-height:.98;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1;margin-right:auto}
+.brand strong{font-size:26px;font-weight:800;font-stretch:78%;letter-spacing:-.03em}
+.brand span{font-family:var(--read);font-style:italic;font-size:14px;color:var(--ink-soft);margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;padding:13px 22px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pop{background:var(--marquee);color:var(--ink)}
+.btn.big{font-size:20px;padding:17px 30px}
+.btn.off{background:rgba(255,255,255,.25);color:inherit;pointer-events:none}
+.nav .btn.off{background:var(--wash);color:var(--ink-soft)}
+.screen{background:var(--cobalt);color:#fff;border-radius:var(--r-screen);overflow:hidden;margin-top:24px}
+.bar{background:var(--ink);display:flex;justify-content:space-between;gap:16px;padding:12px 24px;font-size:14px;font-weight:600}
+.bar em{font-family:var(--read);font-weight:400}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:44px 40px}
+.hero h1{font-size:clamp(44px,6.4vw,84px)}
+.hero h1 span{color:var(--marquee)}
+.lede{font-family:var(--read);font-size:22px;line-height:1.35;margin:18px 0 26px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.price{font-size:44px;font-weight:800;font-stretch:80%}
+.give{margin-top:18px;font-size:15px;opacity:.92}
+.give b{color:var(--marquee)}
+.shot{border-radius:var(--r-poster);box-shadow:0 24px 60px rgba(8,10,60,.45);border:1px solid rgba(255,255,255,.25)}
+section{padding:64px 0 0}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:10px}
+.sub{font-family:var(--read);font-size:20px;color:var(--ink-soft);max-width:38em}
+.rows{display:grid;gap:56px;margin-top:40px}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+.row:nth-child(even) .pic{order:2}
+.row .pic img{border-radius:var(--r-poster);border:1px solid var(--line);box-shadow:0 14px 40px rgba(15,14,36,.12)}
+.tag{display:inline-block;background:var(--wash);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+.row h3{font-size:32px;margin-bottom:10px}
+.row p{font-family:var(--read);font-size:19px;color:var(--ink-soft)}
+.row ul{margin:12px 0 0;padding-left:20px;font-family:var(--read);font-size:18px;color:var(--ink-soft)}
+.row li{margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:var(--wash);border-radius:var(--r-poster);padding:22px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-family:var(--read);font-size:17px;color:var(--ink-soft)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.steps div{border:2px solid var(--ink);border-radius:var(--r-poster);padding:22px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--marquee);font-weight:800;margin-bottom:12px}
+.steps p{font-family:var(--read);font-size:18px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer}
+details p{font-family:var(--read);font-size:18px;color:var(--ink-soft);margin-top:8px;max-width:44em}
+.close{background:var(--ink);color:#fff;border-radius:var(--r-screen);padding:44px 40px;margin-top:64px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.close h2{margin:0}
+footer{padding:36px 0 56px;font-size:14px;color:var(--ink-soft)}
+footer p{max-width:60em;margin-bottom:8px}
+@media (max-width:860px){
+  .hero,.row{grid-template-columns:1fr;padding-left:22px;padding-right:22px}
+  .row{padding:0}.row:nth-child(even) .pic{order:0}
+  .cards,.steps{grid-template-columns:1fr}
+  .brand strong{font-size:22px}.close{padding:30px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><strong>Medic Hero</strong><span>by Shumile Chishty</span></a>
+  <a class="btn pop" data-buy>Get it for £5</a>
+</div></nav>
+
+<main class="wrap">
+  <div class="screen">
+    <div class="bar"><span>Medic Hero presents</span><em>An add-on for Anki on Windows, Mac and Linux</em></div>
+    <div class="hero">
+      <div>
+        <h1>Study Hub <span>for Anki</span></h1>
+        <p class="lede">Anki works. It also feels like a spreadsheet from 2006. Study Hub gives it a home screen you want to open, turns your cards into a game, and checks you are actually learning.</p>
+        <div class="cta"><span class="price">£5</span><a class="btn pop big" data-buy>Buy the add-on</a></div>
+        <p class="give"><b>All proceeds go to charity.</b> <span id="charity">I keep nothing from this.</span></p>
+      </div>
+      <img class="shot" src="anki/home.png" width="1366" height="768" alt="Study Hub home screen in Anki: cards due today, day streak, daily goal ring, level, and the next topic on today's plan.">
+    </div>
+  </div>
+
+  <section>
+    <h2>What you get</h2>
+    <p class="sub">I built this for my own UKMLA revision, because I kept clicking through cards without knowing if anything was going in.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="pic"><img src="anki/question.png" width="1366" height="768" loading="lazy" alt="A flashcard with three buttons under it: Know it, Think so, Guessing."></div>
+        <div><span class="tag">Stop clicking on autopilot</span><h3>Commit before you flip</h3>
+          <p>Every card asks how sure you are before it shows the answer. Study Hub then tracks how often “Know it” was right, so you can see whether to trust your own confidence.</p>
+          <ul><li>Points, levels and combos for every card</li><li>Short sprints and a focus timer with breaks</li><li>A nudge when you start flipping without reading</li></ul></div>
+      </div>
+      <div class="row">
+        <div class="pic"><img src="anki/boss.png" width="1366" height="768" loading="lazy" alt="A boss question: a clinical vignette with five options, the right one marked green and an explanation underneath."></div>
+        <div><span class="tag">Can you use it?</span><h3>Boss questions</h3>
+          <p>At the end of a sprint you get one new exam-style question written from the cards you just did. Flashcards test recall. This tests whether you can apply it.</p></div>
+      </div>
+      <div class="row">
+        <div class="pic"><img src="anki/askanki.png" width="1366" height="768" loading="lazy" alt="The Ask Anki panel open beside a card, explaining the answer in three short bullet points."></div>
+        <div><span class="tag">A tutor on every card</span><h3>Ask Anki, and memes</h3>
+          <p>Stuck on a card? Ask for a hint, a simple explanation or a mnemonic. Or press “Meme it” and get the fact captioned onto one of the meme formats people are using most this week. The same meme comes back with that card, so it sticks.</p></div>
+      </div>
+      <div class="row">
+        <div class="pic"><img src="anki/checklist.png" width="1366" height="768" loading="lazy" alt="The RAG checklist: confidence bar, question-bank and Anki progress rings, and topics grouped by body system."></div>
+        <div><span class="tag">Know what to do next</span><h3>RAG checklist</h3>
+          <p>Rate every topic red, amber or green. Press Study on any topic and Anki shows only those cards. Link a Google Sheet and your checklist updates itself.</p></div>
+      </div>
+      <div class="row">
+        <div class="pic"><img src="anki/proof.png" width="1366" height="768" loading="lazy" alt="The proof you are learning panel with four numbers, above a list of the systems where the most marks are."></div>
+        <div><span class="tag">Honest numbers</span><h3>Proof you are learning</h3>
+          <p>Recall after a gap, cards in long-term memory, your boss-question score, and a rough exam estimate against your pass mark, with the systems that would gain you the most marks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><p><b>Buy and download.</b> Checkout opens on Payhip. You get one small file, study_hub.ankiaddon.</p></div>
+      <div><p><b>Double-click it.</b> Anki installs it. Restart Anki and the new home screen is there.</p></div>
+      <div><p><b>Use your own decks.</b> Nothing about your cards, scheduling or sync changes. You can switch it off from the Tools menu.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before you buy</h2>
+    <div class="cards">
+      <div class="card"><h3>You need Anki on a computer</h3><p>Built and tested on Anki 26.9 for Windows. It should run on Mac and Linux but I have not tested those. It does not work on AnkiMobile or AnkiDroid.</p></div>
+      <div class="card"><h3>The AI parts need your own key</h3><p>Ask Anki, boss questions and memes run on Claude. You paste in your own Claude API key, which Anthropic bills you for by use. Everything else works without one.</p></div>
+      <div class="card"><h3>It is a study aid</h3><p>The exam estimate is a rough guide from your own ratings, not a prediction. AI answers can be wrong. For revision only, not for patient care.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Do the memes update by themselves?</summary><p>Yes. Once a day the add-on downloads the list of meme formats people are captioning most on Imgflip, so it follows what is popular without an update from me. The caption is written about your card.</p></details>
+    <details><summary>Will it change my cards or my sync?</summary><p>No. It changes how Anki looks and adds study tools. Studying one topic uses a temporary filtered deck, and pressing End puts those cards back.</p></details>
+    <details><summary>Is it only for medicine?</summary><p>It was built for the UKMLA and the wording leans that way, but it works with any decks and any checklist.</p></details>
+    <details><summary>What data leaves my computer?</summary><p>When you use Ask Anki, a boss question or a meme, the text of that card is sent to Anthropic using your key. Your settings, key and progress stay on your computer.</p></details>
+    <details><summary>Where does the money go?</summary><p id="charity2">Everything I receive from sales, after the payment processor’s fees, goes to charity. I keep nothing from this.</p></details>
+  </section>
+
+  <div class="close"><h2>£5. All proceeds to charity.</h2><a class="btn pop big" data-buy>Buy the add-on</a></div>
+</main>
+
+<footer class="wrap">
+  <p>Study Hub is an independent add-on. It is not made or endorsed by Anki, Ankitects, Anthropic, Imgflip, PassMedicine or the GMC. Anki is a trademark of Ankitects Pty Ltd.</p>
+  <p>Sold as a digital download through Payhip. Screenshots show demo data.</p>
+</footer>
+
+<script>
+document.querySelectorAll("[data-buy]").forEach(function (a) {
+  if (BUY) { a.href = BUY; a.target = "_blank"; a.rel = "noopener"; }
+  else { a.textContent = "On sale soon"; a.classList.add("off"); a.setAttribute("aria-disabled", "true"); }
+});
+if (CHARITY) {
+  document.getElementById("charity").textContent = "They go to " + CHARITY + ". I keep nothing from this.";
+  document.getElementById("charity2").textContent = "Everything I receive from sales, after the payment processor’s fees, goes to " + CHARITY + ". I keep nothing from this.";
+}
+</script>
+</body>
+</html>
