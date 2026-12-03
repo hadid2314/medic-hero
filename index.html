@@ -551,7 +551,14 @@ const pages = {
     const setBtn = bundle && bundle.buy ? `<a class="btn pop" href="${bundle.buy}" target="_blank" rel="noopener">Get all ${singles.length} for ${bundle.price}</a>` : `<a class="btn pop" href="#shop">See the e-books</a>`;
     const fan = singles.filter(x => x.img).slice(0, 3);
     const p = hero(), latest = [p, ...POSTS.filter(x => x !== p)].filter(Boolean).slice(0, 4);
-    return `<div class="wrap">
+    return `<section class="wrap" id="studyhub"><div class="offer" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+        <a href="anki.html"><img src="anki/home.png" alt="The Study Hub home screen inside Anki" loading="lazy" style="border-radius:14px;max-width:none"></a>
+        <div><h2 style="font-size:clamp(36px,5vw,64px)">Study Hub for Anki, £5</h2>
+          <p>The add-on I built for my own revision: a proper dashboard, a syllabus checklist, focus sessions and a tutor on every card. All proceeds go to UK air ambulance and humanitarian aid charities.</p>
+          <div class="actions"><a class="btn pop" href="https://payhip.com/b/plTer" target="_blank" rel="noopener">Get it for £5</a><a class="btn ghost" href="anki.html">See what it does</a></div>
+          <small>An add-on for Anki on a computer, built and tested on Windows. Checkout opens on Payhip.</small></div>
+      </div></section>
+      <div class="wrap">
       <div class="screen play home-hero" style="--g:#2B3BFF;--on:#fff">
         <div class="bar"><span>Medic Hero presents</span><em>UKMLA Mnemonics</em></div>
         <div class="screen-body">
@@ -580,13 +587,6 @@ const pages = {
           <div class="actions">${bundle.buy ? `<a class="btn pop" href="${bundle.buy}" target="_blank" rel="noopener">Get the set for ${bundle.price}</a>` : ""}<a class="btn ghost" href="#shop">Read about each booklet</a></div>
           <small>PDF e-books sold through Payhip. For exam revision only, not for patient care. Not affiliated with the GMC.</small></div>
       </div></section>` : ""}
-      <section class="wrap" id="studyhub"><div class="offer" style="background:var(--cobalt);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-        <a href="anki.html"><img src="anki/home.png" alt="The Study Hub home screen inside Anki" loading="lazy" style="border-radius:14px;max-width:none"></a>
-        <div><h2 style="font-size:clamp(36px,5vw,64px)">Study Hub for Anki, £5</h2>
-          <p>The add-on I built for my own revision: a proper dashboard, a syllabus checklist, focus sessions and a tutor on every card. All proceeds go to UK air ambulance and humanitarian aid charities.</p>
-          <div class="actions"><a class="btn pop" href="https://payhip.com/b/plTer" target="_blank" rel="noopener">Get it for £5</a><a class="btn ghost" href="anki.html">See what it does</a></div>
-          <small style="color:#DDE0FF">An add-on for Anki on a computer, built and tested on Windows. Checkout opens on Payhip.</small></div>
-      </div></section>
       <section class="wrap two">
         <div class="prose"><h2 style="font-size:clamp(34px,5vw,52px)">Written by a student, for the exam I'm sitting too</h2>
           <p>I'm Shumile. ${esc(SITE.aboutLede)}</p>
