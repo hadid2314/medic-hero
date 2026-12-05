@@ -83,6 +83,20 @@ form{display:grid;gap:16px}
 .media figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
 .media img,.media .doc{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--wash);display:grid;place-items:center;font-weight:800}
 .media figcaption{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-size:13px;color:var(--soft);font-weight:700;padding:0 10px 8px 0;border-bottom:2px solid var(--ink)}
+.tbl td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.tbl th.n,.tbl td.n{text-align:right;white-space:nowrap;padding-right:16px;padding-left:10px}
+.scroll{overflow-x:auto}
+.tips{margin:0;padding-left:20px;display:grid;gap:8px}
+.tile small{display:block;font-size:13px;font-weight:700;margin-top:4px;color:var(--soft)}
+.tile small.up{color:var(--good)}.tile small.down{color:var(--bad)}
+.mini{display:flex;align-items:flex-end;gap:3px;height:90px}
+.mini div{flex:1;display:grid;align-content:end;justify-items:center;gap:3px;font-size:11px;color:var(--soft);height:100%}
+.mini i{display:block;width:100%;background:var(--cobalt);border-radius:3px 3px 0 0;min-height:2px}
+.visit{border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}
+.visit span{color:var(--soft)}
+.notice{background:#FFF4D1;border:2px solid var(--marquee);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-weight:600}
 .gate{max-width:440px;margin:8vh auto;padding:0 16px}
 </style>
 </head>
@@ -139,6 +153,47 @@ form{display:grid;gap:16px}
         <div class="card"><h3 style="margin-bottom:12px">Most viewed</h3><div class="rank" id="rankPath"></div></div>
         <div class="card"><h3 style="margin-bottom:12px">Where visitors came from</h3><div class="rank" id="rankRef"></div></div>
         <div class="card"><h3 style="margin-bottom:12px">Phone or computer</h3><div class="rank" id="rankDev"></div></div>
+      </div>
+      <div class="notice" id="i2Setup" hidden>The new numbers below (buy clicks, sources, latest visits) switch on after one step: open Supabase, go to the SQL editor, paste in the file <code>supabase/analytics.sql</code> and press Run.</div>
+      <div id="i2" hidden>
+        <div class="head" style="margin-top:28px"><h2>Clicks and sales</h2></div>
+        <div class="tiles">
+          <div class="tile"><b id="jBuy">0</b><span>buy button presses</span><small id="jBuyTrend"></small></div>
+          <div class="tile"><b id="jBuyers">0</b><span>visitors who pressed buy</span></div>
+          <div class="tile"><b id="jRate">0%</b><span>of visits press buy</span></div>
+          <div class="tile"><b id="jShop">0</b><span>visits that opened a shop page</span></div>
+          <div class="tile"><b id="jBounce">0%</b><span>left after one page</span></div>
+          <div class="tile"><b id="jTrend">0</b><span>visits, against the period before</span><small id="jVisTrend"></small></div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:12px">What to do next to sell more</h3><ul class="tips" id="jTips"></ul></div>
+        <div class="card"><h3 style="margin-bottom:12px">Where visitors come from, and who presses buy</h3><div class="scroll" id="jSources"></div></div>
+        <div class="cols" style="margin-bottom:18px">
+          <div class="card"><h3 style="margin-bottom:12px">Which products get pressed</h3><div class="rank" id="jProducts"></div></div>
+          <div class="card"><h3 style="margin-bottom:12px">Page they were on when they pressed buy</h3><div class="rank" id="jBuyFrom"></div></div>
+          <div class="card"><h3 style="margin-bottom:12px">First page people land on</h3><div class="rank" id="jLanding"></div></div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:12px">Who read each post</h3><div class="scroll" id="jPosts"></div></div>
+        <div class="cols" style="margin-bottom:18px">
+          <div class="card"><h3 style="margin-bottom:12px">Where in the world</h3><div class="rank" id="jPlaces"></div><p style="color:var(--soft);font-size:13px;margin-top:10px">Worked out from the clock setting on their device, so it's a good guess, not exact.</p></div>
+          <div class="card"><h3 style="margin-bottom:12px">Phone or computer, and who presses buy</h3><div class="rank" id="jDevice"></div></div>
+          <div class="card"><h3 style="margin-bottom:12px">Other things people clicked</h3><div class="rank" id="jOther"></div></div>
+        </div>
+        <div class="cols" style="margin-bottom:18px">
+          <div class="card"><h3 style="margin-bottom:12px">Busiest days</h3><div class="mini" id="jDays"></div></div>
+          <div class="card"><h3 style="margin-bottom:12px">Busiest hours (UK time)</h3><div class="mini" id="jHours"></div></div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:6px">Links to share, so you know what worked</h3>
+          <p style="color:var(--soft);margin-bottom:14px">Instagram, TikTok and WhatsApp hide where a visitor came from. Share one of these links instead and the visit is counted under that name.</p>
+          <div class="grid">
+            <label for="lkPage">Send people to<select id="lkPage"><option value="">Home page</option><option value="ukmla-mnemonics.html">UKMLA Mnemonics page</option><option value="anki.html">Anki Study Hub page</option><option value="#shop">E-books shelf</option><option value="#blog">Episodes</option></select></label>
+            <label for="lkFrom">Where you're posting it<input id="lkFrom" list="lkList" maxlength="40" placeholder="instagram"><datalist id="lkList"><option value="instagram"><option value="tiktok"><option value="whatsapp"><option value="youtube"><option value="linkedin"><option value="x"><option value="facebook"><option value="email"><option value="reddit"><option value="medschool-groupchat"></datalist></label>
+            <label for="lkCamp">Name for this post <small>Optional, such as finals-week</small><input id="lkCamp" maxlength="40"></label>
+          </div>
+          <div class="row" style="margin-top:14px"><input id="lkOut" readonly style="flex:1 1 320px"><button class="btn" type="button" id="lkCopy">Copy link</button><p class="msg" id="lkMsg" role="status"></p></div>
+          <div id="jCampWrap" hidden><h3 style="margin:18px 0 12px;font-size:17px">Visits from named posts</h3><div class="rank" id="jCamps"></div></div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:6px">Latest visits</h3><p style="color:var(--soft);font-size:14px;margin-bottom:8px">Each line is one visit. Visitors are anonymous: you see where they came from and what they looked at, not who they are.</p><div id="jRecent"></div></div>
+        <p class="help" style="margin-bottom:18px">A buy button press means someone went to the Payhip checkout. Whether they paid is recorded by Payhip, so compare these numbers with your Payhip sales page. If lots press buy and few pay, the price or the checkout is the sticking point. If few press buy, the page is.</p>
       </div>
       <p class="help" style="margin-top:18px">A visit is one person opening the site. Pages viewed counts every page they look at. No cookies are used, so you don't need a cookie banner for this.</p>
     </section>
@@ -389,8 +444,84 @@ async function loadInsights(){
   $("#rankRef").innerHTML = rank(s.by_ref, "ref");
   $("#rankDev").innerHTML = rank(s.by_device, "device", d => d === "mobile" ? "Phone" : d === "desktop" ? "Computer or tablet" : "Unknown");
   showUnread(s.unread);
+  loadInsights2();
 }
 $("#range").addEventListener("change", loadInsights);
+/* ---------- insights: clicks, sources, tips ---------- */
+const PRODUCTS = {plTer:"Study Hub for Anki", JOFXk:"UKMLA Mnemonics: the complete set", "3CnRw":"1 · Medicine Part 1", BgVIU:"2 · Medicine Part 2", FJYmU:"3 · Surgery", zhqak:"4 · Obstetrics and Gynaecology", "0XY9w":"5 · Paediatrics", "2sF1m":"6 · Psychiatry", VmbAX:"7 · Ear, Nose and Throat", g0u6D:"8 · Ophthalmology", HkY6C:"9 · Dermatology", Zdzy0:"10 · Emergency and Prescribing", gQlv7:"11 · Presentations", Fo3XU:"12 · Interpretation", gj0B4:"13 · Examination and Signs"};
+const PAGE_NAMES = { home:"Home", blog:"Episodes", shop:"E-books", watch:"Watch", about:"About", contact:"Contact", anki:"Anki Study Hub page", "ukmla-mnemonics":"UKMLA Mnemonics page" };
+const TZ_PLACE = {"Europe/London":"United Kingdom","Europe/Dublin":"Ireland","Asia/Karachi":"Pakistan","Asia/Kolkata":"India","Asia/Calcutta":"India","Asia/Dubai":"UAE","Asia/Riyadh":"Saudi Arabia","Africa/Cairo":"Egypt","Africa/Lagos":"Nigeria","Asia/Dhaka":"Bangladesh","Asia/Kuala_Lumpur":"Malaysia","Asia/Singapore":"Singapore","Asia/Hong_Kong":"Hong Kong","Australia/Sydney":"Australia (Sydney)","Australia/Melbourne":"Australia (Melbourne)","Europe/Paris":"France","Europe/Berlin":"Germany","Europe/Madrid":"Spain","Europe/Rome":"Italy","Europe/Amsterdam":"Netherlands","Europe/Malta":"Malta","Europe/Bucharest":"Romania","Europe/Sofia":"Bulgaria","Europe/Prague":"Czechia","Europe/Warsaw":"Poland","America/New_York":"USA (East)","America/Chicago":"USA (Central)","America/Los_Angeles":"USA (West)","America/Toronto":"Canada","Asia/Amman":"Jordan","Asia/Baghdad":"Iraq","Asia/Colombo":"Sri Lanka","Africa/Khartoum":"Sudan","Africa/Johannesburg":"South Africa"};
+const SOURCE_NAMES = {direct:"Typed in, or the app hid it", tiktok:"TikTok", whatsapp:"WhatsApp", youtube:"YouTube", linkedin:"LinkedIn", x:"X (Twitter)", "google.com":"Google search", "google.co.uk":"Google search", "bing.com":"Bing search", "duckduckgo.com":"DuckDuckGo search", "l.instagram.com":"Instagram", "instagram.com":"Instagram", "t.co":"X (Twitter)", "l.facebook.com":"Facebook", "m.facebook.com":"Facebook", "facebook.com":"Facebook", "lm.facebook.com":"Facebook", "youtube.com":"YouTube", "m.youtube.com":"YouTube", "linkedin.com":"LinkedIn", "lnkd.in":"LinkedIn", "payhip.com":"Payhip", "out.reddit.com":"Reddit", "reddit.com":"Reddit", "tiktok.com":"TikTok", "pinterest.com":"Pinterest", "pinterest.co.uk":"Pinterest", "chatgpt.com":"ChatGPT", "claude.ai":"Claude", "perplexity.ai":"Perplexity"};
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 + "%" : "0%";
+const placeName = tz => TZ_PLACE[tz] || (tz || "").split("/").pop().replace(/_/g, " ") || "Unknown";
+const sourceName = x => SOURCE_NAMES[x] || (x ? x.charAt(0).toUpperCase() + x.slice(1) : "Unknown");
+const productName = (target, label) => { const m = /payhip\.com\/b\/([A-Za-z0-9]+)/.exec(target || ""); return (m && PRODUCTS[m[1]]) || label || target || "Unknown"; };
+const pathName = path => PAGE_NAMES[path] || ((path || "").startsWith("post-") ? (posts.find(x => x.slug === path.slice(5))?.title || "Post: " + path.slice(5)) : path || "Unknown");
+const rankRows = rows => rows.length ? rows.map(([a, b]) => `<div>${esc(a)}</div><div><b>${esc(b)}</b></div>`).join("") : `<div>Nothing recorded yet.</div><div></div>`;
+const trend = (el, now, before) => {
+  if(!before){ el.textContent = now ? "Nothing to compare with yet" : ""; el.className = ""; return; }
+  const d = Math.round((now - before) / before * 100);
+  el.textContent = (d > 0 ? "Up " : d < 0 ? "Down " : "Level, ") + (d ? Math.abs(d) + "% " : "") + "against " + before + " before"; el.className = d > 0 ? "up" : d < 0 ? "down" : "";
+};
+function salesTips(d){
+  const tips = [], tv = d.tracked_visits, src = d.sources.filter(s => s.visits >= 10);
+  if(!tv) return ["The new counting has just been switched on. Numbers appear here as soon as visitors arrive."];
+  const best = src.filter(s => s.buyers > 0).sort((a, b) => b.buyers / b.visits - a.buyers / a.visits)[0];
+  if(best) tips.push(`Visitors from ${sourceName(best.source)} press buy most often (${pct(best.buyers, best.visits)} of them). Post there more.`);
+  const cold = src.filter(s => !s.buyers && s.visits >= 20 && s.source !== "direct")[0];
+  if(cold) tips.push(`${sourceName(cold.source)} sent ${cold.visits} visitors and none pressed buy. Link them straight to the UKMLA Mnemonics page instead of the home page, and say the price in the post.`);
+  const direct = d.sources.find(s => s.source === "direct");
+  if(direct && direct.visits / Math.max(1, d.visits) > .5) tips.push(`${pct(direct.visits, d.visits)} of visits arrive with no source. Most of those are apps hiding it. Use the share links below every time you post, and this list fills in.`);
+  const m = d.device.find(x => x.device === "mobile"), c = d.device.find(x => x.device === "desktop");
+  if(m && c && m.visits >= 20 && c.visits >= 20 && m.buyers / m.visits < c.buyers / c.visits / 2) tips.push(`Phone visitors press buy much less (${pct(m.buyers, m.visits)}) than computer visitors (${pct(c.buyers, c.visits)}). Open the site on your phone and check how far you scroll before a buy button shows.`);
+  const quiet = d.posts.filter(p => p.readers >= 15 && !p.buyers)[0];
+  if(quiet) tips.push(`"${pathName(quiet.path)}" was read ${quiet.readers} times and nobody went on to press buy. Add one line and a link to the booklets at the end of it.`);
+  const sells = d.posts.filter(p => p.buyers > 0).sort((a, b) => b.buyers - a.buyers)[0];
+  if(sells) tips.push(`"${pathName(sells.path)}" leads to the most buy presses. Write more like it and share it again.`);
+  if(d.one_page / tv > .7 && tv >= 20) tips.push(`${pct(d.one_page, tv)} of visitors leave after one page. Whatever they land on has to make the offer by itself: check the "first page people land on" list.`);
+  const top = d.products[0];
+  if(top) tips.push(`Most pressed: ${productName(top.target, top.label)} (${top.n} times). Lead with it in your next post.`);
+  if(d.buy_clicks >= 10) tips.push(`${d.buy_clicks} buy presses this period. Compare with the number of Payhip sales: a big gap means people are dropping out at checkout, so test a lower price or a clearer product page on Payhip.`);
+  const day = d.weekdays.slice().sort((a, b) => b.n - a.n)[0], hour = d.hours.slice().sort((a, b) => b.n - a.n)[0];
+  if(day && hour && d.visits >= 30) tips.push(`Your busiest time is ${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][day.dow - 1]}, around ${hour.h}:00. Publish and post just before then.`);
+  if(!d.buy_clicks && tv >= 30) tips.push("No buy presses yet from " + tv + " visits. Put a link to the booklets in every post and in your social bios.");
+  return tips.length ? tips : ["Not enough visits yet to say anything useful. Share a link from the box below to get started."];
+}
+function paintInsights2(d){
+  $("#jBuy").textContent = d.buy_clicks; $("#jBuyers").textContent = d.buyers; $("#jRate").textContent = pct(d.buyers, d.tracked_visits);
+  $("#jShop").textContent = d.shop_visits; $("#jBounce").textContent = pct(d.one_page, d.tracked_visits); $("#jTrend").textContent = d.visits;
+  trend($("#jBuyTrend"), d.buy_clicks, d.prev_buy_clicks); trend($("#jVisTrend"), d.visits, d.prev_visits);
+  $("#jTips").innerHTML = salesTips(d).map(t => `<li>${esc(t)}</li>`).join("");
+  $("#jSources").innerHTML = d.sources.length ? `<table class="tbl"><thead><tr><th>Came from</th><th class="n">Visits</th><th class="n">Pressed buy</th><th class="n">Rate</th></tr></thead><tbody>${d.sources.map(s => `<tr><td>${esc(sourceName(s.source))}</td><td class="n">${s.visits}</td><td class="n">${s.buyers}</td><td class="n">${pct(s.buyers, s.visits)}</td></tr>`).join("")}</tbody></table>` : "Nothing recorded yet.";
+  $("#jProducts").innerHTML = rankRows(d.products.map(p => [productName(p.target, p.label), p.n]));
+  $("#jBuyFrom").innerHTML = rankRows(d.buy_from.map(p => [pathName(p.path), p.n]));
+  $("#jLanding").innerHTML = rankRows(d.landing.map(p => [pathName(p.path), p.n]));
+  $("#jPosts").innerHTML = d.posts.length ? `<table class="tbl"><thead><tr><th>Post</th><th class="n">Views</th><th class="n">Readers</th><th>Mostly from</th><th class="n">Went on to press buy</th></tr></thead><tbody>${d.posts.map(p => `<tr><td>${esc(pathName(p.path))}</td><td class="n">${p.views}</td><td class="n">${p.readers}</td><td>${esc(p.top_source ? sourceName(p.top_source) : "Inside the site")}</td><td class="n">${p.buyers}</td></tr>`).join("")}</tbody></table>` : "No post has been opened in this period.";
+  $("#jPlaces").innerHTML = rankRows(d.places.map(p => [placeName(p.tz), p.n]));
+  $("#jDevice").innerHTML = rankRows(d.device.map(x => [x.device === "mobile" ? "Phone" : x.device === "desktop" ? "Computer or tablet" : "Unknown", x.visits + " visits, " + pct(x.buyers, x.visits) + " press buy"]));
+  const kinds = { video:"Video", email:"Email link", "product-page":"Product page", out:"Outside link" };
+  $("#jOther").innerHTML = rankRows(d.other_clicks.map(c => [(kinds[c.kind] || c.kind) + ": " + (c.label || c.target || ""), c.n]));
+  const mini = (vals, labels) => { const max = Math.max(1, ...vals); return vals.map((v, i) => `<div title="${v} visits"><i style="height:${Math.round(v / max * 70)}px"></i>${labels[i]}</div>`).join(""); };
+  const dow = Object.fromEntries(d.weekdays.map(x => [x.dow, x.n])), hrs = Object.fromEntries(d.hours.map(x => [x.h, x.n]));
+  $("#jDays").innerHTML = mini([1,2,3,4,5,6,7].map(i => dow[i] || 0), ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]);
+  $("#jHours").innerHTML = mini(Array.from({length:24}, (_, h) => hrs[h] || 0), Array.from({length:24}, (_, h) => h % 6 ? "" : h));
+  $("#jCampWrap").hidden = !d.campaigns.length; $("#jCamps").innerHTML = rankRows(d.campaigns.map(c => [c.campaign, c.visits]));
+  $("#jRecent").innerHTML = d.recent.length ? d.recent.map(r => `<div class="visit"><b>${esc(new Date(r.seen_at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}))}</b> <span>from</span> ${esc(sourceName(r.source))} <span>· ${esc(placeName(r.tz))} · ${r.device === "mobile" ? "phone" : "computer"} · ${r.pages} page${r.pages === 1 ? "" : "s"}:</span> ${esc((r.trail || []).map(pathName).join(" → "))}${r.bought ? ` <span class="pill star">Pressed buy: ${esc(r.bought)}</span>` : ""}</div>`).join("") : "No visits recorded yet.";
+}
+async function loadInsights2(){
+  const { data, error } = await sb.rpc("insights_v2", { days:parseInt($("#range").value, 10) });
+  $("#i2Setup").hidden = !error; $("#i2").hidden = !!error || !data;
+  if(!error && data) paintInsights2(data);
+}
+function shareLink(){
+  const tidy = v => v.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9._-]/g, "");
+  const page = $("#lkPage").value, from = tidy($("#lkFrom").value) || "instagram", camp = tidy($("#lkCamp").value);
+  const [file, hash] = page.startsWith("#") ? ["", page] : [page, ""];
+  $("#lkOut").value = "https://shumiile.com/" + file + "?from=" + from + (camp ? "&utm_campaign=" + camp : "") + hash;
+}
+["lkPage","lkFrom","lkCamp"].forEach(id => $("#" + id).addEventListener("input", shareLink)); shareLink();
+$("#lkCopy").addEventListener("click", () => copy($("#lkOut").value, $("#lkMsg"), "Copied. Paste it into your post or bio."));
+
 function showUnread(n){ $("#unread").hidden = !n; $("#unread").textContent = n; }
 
 /* ---------- posts ---------- */
