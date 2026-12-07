@@ -342,17 +342,39 @@ body.home .hero-portrait-inner .fan img{box-shadow:0 24px 60px rgba(0,0,0,.65)}
   body.home .hero-portrait-wrap{width:clamp(640px,78vh,46vw)}
 }
 
-/* cover rows */
-body.home .h-rows{padding:96px 0 40px;display:grid;gap:12px;overflow-x:hidden;overflow-x:clip}
-body.home .h-row{display:flex;gap:12px;width:max-content;will-change:transform}
-body.home .h-row.r1{margin-left:-900px}
-body.home .h-row.r2{margin-left:-300px}
-body.home .h-tile{flex:none;display:block;height:270px;border-radius:16px;overflow:hidden;background:#161616}
-body.home .h-tile.cv{width:191px}
-body.home .h-tile.an{width:420px}
-body.home .h-tile img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-@media (min-width:640px){body.home .h-rows{padding-top:128px}}
-@media (min-width:768px){body.home .h-rows{padding-top:160px}}
+.brand{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+.brand strong,.brand span{grid-column:2}
+.brand .brand-head{grid-column:1;grid-row:1/3;width:54px;height:54px;margin:-8px 0;display:block}
+.brand-head:has(canvas[hidden]){display:none}
+.brand-head canvas{width:100%;height:100%;display:block}
+
+/* what I make: one tile per thing on offer, in place of the old sliding picture rows */
+body.home .h-offer{max-width:1220px;margin:0 auto;padding:88px 20px 8px}
+body.home .h-offer .h-title{font-size:clamp(2.4rem,9vw,120px);margin-bottom:44px}
+body.home .h-offer .hero-heading{background:linear-gradient(180deg,#fff 0%,#FFB800 100%);-webkit-background-clip:text;background-clip:text}
+body.home .h-offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+body.home .h-what{display:flex;flex-direction:column;gap:8px;min-height:240px;border:0;border-radius:32px;padding:24px;background:var(--c);color:var(--t,#0F0E24);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:transform .15s}
+body.home .h-what:hover{transform:translateY(-4px)}
+body.home .h-what:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.home .h-what svg{width:60px;height:60px;display:block}
+body.home .h-what b{margin-top:auto;font-weight:800;text-transform:uppercase;line-height:1.05;font-size:clamp(1.45rem,2.1vw,1.9rem)}
+body.home .h-what span{font-weight:400;font-size:15px;line-height:1.4}
+@media (max-width:639px){body.home .h-offer{padding-top:64px}body.home .h-offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body.home .h-what{min-height:190px;border-radius:24px;padding:18px}body.home .h-what svg{width:46px;height:46px}body.home .h-what span{font-size:13.5px}}
+
+/* the complete-set card: every booklet named, with what it covers */
+body.home .h-set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.home .h-set a{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:10px 12px;background:rgba(255,255,255,.6);color:#0F0E24;text-decoration:none;transition:background .15s}
+body.home .h-set a:hover{background:#fff}
+body.home .h-set i{font-style:normal;font-weight:900;font-size:22px;line-height:1;min-width:1.25em;color:#2B3BFF}
+body.home .h-set b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+body.home .h-set em{display:block;margin-top:3px;font-style:normal;font-weight:400;font-size:12.5px;line-height:1.3}
+@media (max-width:1023px){body.home .h-set{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){body.home .h-set{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}body.home .h-set em{display:none}body.home .h-set a{padding:8px 10px;align-items:center}body.home .h-set i{font-size:17px}body.home .h-set b{font-size:13.5px}}
+
+/* episode tiles: the words sit on a solid panel so they read over any cover picture */
+body.home .h-card-posters .poster.has-cover .bottom{background:#0F0E24;border-radius:20px;padding:14px 16px}
+body.home .h-card-posters .poster h3{font-size:clamp(18px,1.9vw,26px);line-height:1.15;color:#fff}
+body.home .h-card-posters .poster small{color:#fff;opacity:.9}
 
 /* shop cards */
 body.home .h-shop{padding:80px 20px 0}
@@ -462,6 +484,7 @@ body.home .h-about :focus-visible{outline-color:#0F0E24}
 body.home .hero-portrait-wrap{position:relative;left:auto;top:auto;transform:none;width:auto;flex:1 1 0;min-height:0;display:flex;justify-content:center;touch-action:pan-y}
 body.home .hero-portrait-inner{position:absolute;inset:0;margin:0 auto;max-width:900px}
 body.home #heroStage{position:relative;width:100%;height:100%}
+@media (min-width:768px){body.home .h-bottom{position:absolute;left:0;right:0;bottom:0;pointer-events:none}body.home .h-bottom>*{pointer-events:auto}}
 body.home #heroModel{position:absolute;inset:0;width:100%;height:100%;display:block}
 body.home #heroModel[hidden],body.home .fan[hidden]{display:none}
 body.home .hero-portrait-inner .fan{position:absolute;inset:8% 0;margin:0;justify-self:stretch;max-width:none;aspect-ratio:auto;width:100%;height:auto}
@@ -477,7 +500,7 @@ body.home .hero-portrait-inner .fan img{width:auto;max-width:none;height:78%}
 <body>
 <div class="preview"><b>Preview build.</b> Posts, book details and videos are samples until Shumile adds his own.</div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="#home"><strong>Medic Hero</strong><span>by Shumile Chishty</span></a>
+  <a class="brand" href="#home"><span class="brand-head" id="navStage"><canvas id="navHead" hidden aria-hidden="true"></canvas></span><strong>Medic Hero</strong><span>by Shumile Chishty</span></a>
   <nav class="links" aria-label="Main">
     <a href="#home" data-nav="home">Home</a>
     <a href="#blog" data-nav="blog">Episodes</a>
@@ -757,24 +780,12 @@ const pages = {
     const name = x => x.title.replace(/^UKMLA Mnemonics\s*\d*\s*[·:]?\s*/, "") || x.title;
     const to = u => u ? ` href="${u}" target="_blank" rel="noopener"` : ` href="#shop"`;
     const pad = i => String(i + 1).padStart(2, "0");
-    const gone = `onerror="this.closest('a,div').remove()"`;
     const ANKI_BUY = "https://payhip.com/b/plTer";
     const fan = singles.filter(x => x.img).slice(0, 3);
     const p = hero(), latest = [p, ...POSTS.filter(x => x !== p)].filter(Boolean).slice(0, 3);
     const setBuy = bundle && bundle.buy;
 
-    // cover rows: every book cover, with the Anki screenshots mixed in
-    const covers = BOOKS.filter(x => x.img).map(x => [`cv"${to(x.buy)}`, x.img, name(x) + " booklet cover"]);
-    const shots = [["home","Study Hub home screen"],["checklist","Syllabus checklist"],["question","A question in Study Hub"],["askanki","The tutor on a card"],["boss","A focus session"],["proof","Study Hub results"]]
-      .map(([f, alt]) => [`an" href="anki.html"`, `anki/${f}.png`, alt]);
-    const tiles = []; let s = 0;
-    covers.forEach((c, i) => { tiles.push(c); if(i % 2 === 1 && s < shots.length) tiles.push(shots[s++]); });
-    while(s < shots.length) tiles.push(shots[s++]);
-    const half = Math.ceil(tiles.length / 2);
-    const strip = list => [0, 1, 2].map(k => list.map(([a, src, alt]) =>
-      `<a class="h-tile ${a}${k ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="${src}" alt="${k ? "" : alt}" loading="lazy" ${gone}></a>`).join("")).join("");
-
-    const text = `I'm Shumile. ${SITE.aboutLede} ${String(SITE.aboutText).split(/\n\s*\n/)[0] || ""}`.trim();
+    const text = `I'm Shumiile. ${SITE.aboutLede} ${String(SITE.aboutText).split(/\n\s*\n/)[0] || ""}`.trim();
     const reveal = [...text].map(c => /\s/.test(c) ? " " : `<span class="ch">${esc(c)}</span>`).join("");
 
     const cards = [
@@ -782,8 +793,7 @@ const pages = {
           <div class="h-card-id"><small>PDF booklets</small><h3>UKMLA Mnemonics, the complete set</h3>
             <p>${total > setPrice ? `Buying them one at a time comes to £${total}. ` : ""}The set is one download${aids ? " with all " + aids + " memory aids" : ""}, plus the bedside examination routines.</p></div>
           <div class="h-card-act"><a class="h-pill contact-btn"${to(bundle.buy)}>Get the set for ${bundle.price}</a><a class="h-more" href="ukmla-mnemonics.html">Read about each booklet</a></div></div>
-        <div class="h-card-pics"><div class="c1">${fan.slice(0, 2).map(x => `<img src="${x.img}" alt="${name(x)} booklet cover" loading="lazy">`).join("")}</div>
-          <div class="c2">${bundle.img ? `<img src="${bundle.img}" alt="The complete set of UKMLA Mnemonics booklets" loading="lazy">` : ""}</div></div>` : "",
+        <div class="h-set">${singles.map((x, i) => `<a${to(x.buy)}><i>${i + 1}</i><span><b>${name(x)}</b><em>${String(x.text || "").split(/\.\s/)[0].replace(/\.$/, "")}</em></span></a>`).join("")}</div>` : "",
       `<div class="h-card-top"><span class="h-num">#N#</span>
           <div class="h-card-id"><small>Anki add-on</small><h3>Study Hub for Anki, £5</h3>
             <p>A proper dashboard, a syllabus checklist, focus sessions and a tutor on every card. All proceeds go to UK air ambulance and humanitarian aid charities. An add-on for Anki on a computer, built and tested on Windows.</p></div>
@@ -800,7 +810,7 @@ const pages = {
         <nav class="h-nav fade-in" style="--fade-y:-20px" data-delay="0" aria-label="Main">
           <button type="button" data-jump="shop-cards">Booklets</button><a href="anki.html">Anki</a><a href="#blog">Episodes</a><a href="#contact">Contact</a>
         </nav>
-        <div class="h-hello-wrap fade-in" style="--fade-y:40px" data-delay="150"><p class="h-hello" aria-hidden="true"><span class="hero-heading">Hi, I&rsquo;m Shumile</span></p></div>
+        <div class="h-hello-wrap fade-in" style="--fade-y:40px" data-delay="150"><p class="h-hello" aria-hidden="true"><span class="hero-heading">Hi, I&rsquo;m Shumiile</span></p></div>
         <div class="hero-portrait-wrap" id="magnetWrap">
           <div class="hero-portrait-inner fade-in" id="magnetInner" style="--fade-y:30px" data-delay="600"><div id="heroStage">
             ${fan.length === 3 ? `<div class="fan" id="faceFan" aria-hidden="true">
@@ -819,10 +829,16 @@ const pages = {
           </div>
         </div>
       </section>
-      ${tiles.length ? `<section class="h-rows" aria-label="Booklet covers and Study Hub screens">
-        <div class="h-row r1">${strip(tiles.slice(0, half))}</div>
-        <div class="h-row r2">${strip(tiles.slice(half))}</div>
-      </section>` : ""}
+      <section class="h-offer" aria-labelledby="offerT">
+        <h2 class="h-title hero-heading fade-in" id="offerT" style="--fade-y:40px">What I make</h2>
+        <div class="h-offer-grid">
+          <a class="h-what fade-in" data-delay="0" href="#blog" style="--c:#FFB800"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M27 13l8 8"/></svg><b>Weekly blog</b><span>Medic Hero: a new episode every week on medicine, travel and business.</span></a>
+          <button type="button" class="h-what fade-in" data-delay="60" data-jump="shop-cards" style="--c:#FF4FA3"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12c-4-3-9-4-16-4v28c7 0 12 1 16 4 4-3 9-4 16-4V8c-7 0-12 1-16 4z"/><path d="M24 12v28"/></svg><b>Revision booklets</b><span>${singles.length} UKMLA Mnemonics PDFs${aids ? ", " + aids + " memory aids" : ""}.</span></button>
+          <a class="h-what fade-in" data-delay="120" href="anki.html" style="--c:#8D4BFF;--t:#fff"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l5.6 11.6 12.7 1.7-9.3 8.9 2.3 12.6L24 33.7 12.7 39.8 15 27.2 5.7 18.3l12.7-1.7z"/></svg><b>Study Hub for Anki</b><span>An add-on that gives Anki a dashboard, a checklist and a tutor. £5, all to charity.</span></a>
+          <a class="h-what fade-in" data-delay="180" href="#watch" style="--c:#fff"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="10" width="42" height="28" rx="9" fill="#FF0000"/><path d="M20 17.5v13l11-6.5z" fill="#fff"/></svg><b>YouTube</b><span>Films and days in the life of a final-year medic.</span></a>
+          <a class="h-what fade-in" data-delay="240" href="#subscribe" data-sub style="--c:#00B877"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="38" height="28" rx="5"/><path d="M6 13l18 14 18-14"/></svg><b>Weekly email</b><span>Each new episode in your inbox. Free.</span></a>
+        </div>
+      </section>
       <section class="h-shop" id="shop-cards">
         <h2 class="h-title hero-heading fade-in" style="--fade-y:40px">The shop</h2>
         <div class="h-cards">${cards.map((c, i) => `<article class="h-card" style="--i:${i}">${c.replace("#N#", pad(i))}</article>`).join("")}</div>
@@ -961,7 +977,7 @@ function render(){
   window.scrollTo(0,0);
   document.querySelector(".preview").hidden = live;
   paintFooter(); paintDock(isPost && POSTS.find(p => p.id === h.slice(5)));
-  paintBuybar(name === "home" && !isPost); dealMeasure(); homeFx();
+  paintBuybar(name === "home" && !isPost); dealMeasure(); homeFx(); navHead();
   if(window.mhTrack) mhTrack.view(isPost ? h : name);
 }
 function paintFooter(){
@@ -1030,8 +1046,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(dealMeasure
 // up and down, can be dragged to spin right round, and sways gently when nobody is touching the page.
 // The 3D library is fetched only when the home view is shown. If anything fails, the cover fan stays.
 const HEAD_MODEL = "model/medstudent.glb";
-function startHead(){
-  const stage = document.getElementById("heroStage"), canvas = document.getElementById("heroModel"), fan = document.getElementById("faceFan");
+function startHead(stage = document.getElementById("heroStage"), canvas = document.getElementById("heroModel"), fan = document.getElementById("faceFan"), mini = false){
   if(!stage || !canvas) return null;
   const ac = new AbortController(), signal = ac.signal, still = calm.matches;
   let alive = true, renderer = null, seen = null, sized = null;
@@ -1053,7 +1068,7 @@ function startHead(){
       renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, .1, 50);
-      camera.position.set(0, 0, 5.2);
+      camera.position.set(0, 0, 4.7);
       // centre the model on its own axis and scale it to a fixed height
       const model = gltf.scene, box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
       model.position.sub(mid);
@@ -1062,7 +1077,7 @@ function startHead(){
       const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 3, 4); scene.add(key);
       const rim = new THREE.DirectionalLight(0xFFB800, 1.6); rim.position.set(-3, 1, -3); scene.add(rim);
 
-      const fitSize = () => { const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = 5.2 / Math.min(1, camera.aspect * 1.25); camera.updateProjectionMatrix(); };
+      const fitSize = () => { const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = 4.7 / Math.min(1, camera.aspect * 1.25); camera.updateProjectionMatrix(); };
       sized = new ResizeObserver(fitSize); sized.observe(stage); fitSize();
       let visible = true; seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); seen.observe(canvas);
 
@@ -1075,12 +1090,12 @@ function startHead(){
         wantPitch = clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2), 1) * .3;
         if(drag){ const dx = e.clientX - drag.x; drag.x = e.clientX; spin += dx * .012; spinV = dx * .012 * 60; }
       }, {signal});
-      canvas.addEventListener("pointerdown", e => { drag = {x:e.clientX}; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; }, {signal});
+      if(!mini) canvas.addEventListener("pointerdown", e => { drag = {x:e.clientX}; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; }, {signal});
       const drop = () => { if(drag){ drag = null; canvas.style.cursor = "grab"; } };
       addEventListener("pointerup", drop, {signal}); addEventListener("pointercancel", drop, {signal});
       canvas.addEventListener("webglcontextlost", () => { if(alive) giveUp(); }, {signal});
 
-      canvas.hidden = false; canvas.style.cursor = "grab"; if(fan) fan.hidden = true;
+      canvas.hidden = false; if(!mini) canvas.style.cursor = "grab"; if(fan) fan.hidden = true;
       let last = performance.now();
       const frame = now => {
         if(!alive) return; requestAnimationFrame(frame);
@@ -1101,7 +1116,7 @@ function startHead(){
   return stop;
 }
 
-// Home view effects: fades, the headline fit, sliding cover rows, stacking cards and the letter-by-letter text.
+// Home view effects: fades, the headline fit, stacking cards and the letter-by-letter text.
 // Set up after each home render and torn down before the next render of any view.
 let fxOff = null;
 function homeFx(){
@@ -1120,14 +1135,11 @@ function homeFx(){
   const fit = () => { if(!word) return; hello.style.fontSize = "";
     const room = hello.clientWidth * .97, w = word.offsetWidth;
     if(w > room) hello.style.fontSize = parseFloat(getComputedStyle(hello).fontSize) * room / w + "px"; };
-  const rows = view.querySelector(".h-rows"), r1 = rows && rows.children[0], r2 = rows && rows.children[1];
   const cards = [...view.querySelectorAll(".h-card")];
   const rev = view.querySelector(".h-reveal"), chs = rev ? [...rev.querySelectorAll(".ch")] : [];
   let lit = 0;
   const tick = () => {
     const vh = innerHeight;
-    if(r1 && r2){ const off = (scrollY - (rows.getBoundingClientRect().top + scrollY) + vh) * .3 - 200;
-      r1.style.transform = `translateX(${off}px)`; r2.style.transform = `translateX(${-off}px)`; }
     cards.forEach((c, i) => { const nx = cards[i + 1]; if(!nx) return;
       const stick = (innerWidth >= 768 ? 128 : 96) + (i + 1) * 28;
       c.style.scale = 1 - (cards.length - 1 - i) * .03 * clamp((vh - nx.getBoundingClientRect().top) / (vh - stick)); });
@@ -1145,6 +1157,13 @@ function homeFx(){
   }
   const stopFace = startHead();
   fxOff = () => { ac.abort(); if(io) io.disconnect(); if(stopFace) stopFace(); };
+}
+
+// The small figure in the top bar. Started once, the first time a view with the top bar is shown; it stops drawing while hidden.
+let navHeadOn = false;
+function navHead(){
+  if(navHeadOn || document.body.classList.contains("home")) return;
+  navHeadOn = true; startHead(document.getElementById("navStage"), document.getElementById("navHead"), null, true);
 }
 
 function focusSub(){ $("#subscribe").scrollIntoView(); $("#subEmail").focus({preventScroll:true}); }
