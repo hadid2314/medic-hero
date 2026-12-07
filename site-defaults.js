@@ -1,6 +1,6 @@
 // Starting content for the editable parts of the site. The admin's Site tab overrides these.
 window.SITE_DEFAULTS = {
-  tagline: "A weekly series about medicine, business, travel and everything in between, written by Shumile Chishty.",
+  tagline: "A weekly series about medicine, business, travel and everything in between, written by Shumiile J. Chishty.",
   now: [
     {label: "Studying", value: "Final-year medicine, UKMLA on the way"},
     {label: "Learning", value: "Levantine Arabic, month two"},
