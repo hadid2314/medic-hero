@@ -28,7 +28,7 @@
 <meta name="p:domain_verify" content="323aca48114c3403c0900f56ebcb84fc"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Kanit:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a bright film-festival poster wall. Left-aligned, widescreen "screens" for heroes,
    2:3 posters for posts, and a centred credit roll closing every post. One theme, on purpose. */
@@ -281,6 +281,197 @@ footer{margin-top:72px;background:var(--marquee);color:var(--ink)}
 .dock-item a{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--cobalt)}
 .dock-item iframe{display:block;width:100%;border:0;border-radius:12px}
 @media print{.dock{display:none}}
+
+/* ===== home view: dark look. Every rule here is scoped to body.home, which render() sets for the home view only. ===== */
+body.home{background:#0C0C0C;color:#D7E2EA;font-family:'Kanit',sans-serif;overflow-x:clip}
+body.home .nav,body.home .preview{display:none}
+body.home #view{overflow-x:clip}
+body.home h1,body.home h2,body.home h3{font-family:'Kanit',sans-serif;font-stretch:normal}
+body.home :focus-visible{outline-color:#D7E2EA}
+body.home .hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.home .fade-in{opacity:0;transform:translate(var(--fade-x,0px),var(--fade-y,30px));transition:opacity var(--fade-d,.7s) cubic-bezier(.25,.1,.25,1),transform var(--fade-d,.7s) cubic-bezier(.25,.1,.25,1)}
+body.home .fade-in.in{opacity:1;transform:none}
+body.home .h-pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);box-shadow:0 4px 4px rgba(181,1,167,.25),inset 4px 4px 12px #7721B1;outline:2px solid #fff;outline-offset:-3px;color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;text-align:center;padding:12px 32px;font-size:12px;transition:transform .15s}
+body.home .h-pill:hover{transform:translateY(-2px)}
+body.home .h-pill:focus-visible{outline:3px solid #D7E2EA;outline-offset:3px}
+body.home .h-list :focus-visible{outline-color:#0C0C0C}
+body.home .h-ghost{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid #D7E2EA;color:#D7E2EA;font-weight:500;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;text-align:center;padding:12px 32px;font-size:14px;transition:background .2s}
+body.home .h-ghost:hover{background:rgba(215,226,234,.1)}
+body.home .h-more{color:#D7E2EA;font-weight:300;font-size:14px;text-underline-offset:3px}
+body.home .h-title{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.025em;text-align:center;font-size:clamp(3rem,12vw,160px);margin:0}
+
+/* hero */
+body.home .h-hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;padding:0;overflow-x:hidden;overflow-x:clip}
+body.home .h-nav{position:relative;z-index:12;display:flex;justify-content:space-between;gap:12px;padding:24px 24px 0}
+body.home .h-nav a,body.home .h-nav button{border:0;background:none;padding:0;color:#D7E2EA;font:inherit;font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;transition:opacity .2s}
+body.home .h-nav a:hover,body.home .h-nav button:hover{opacity:.7}
+body.home .h-hello-wrap{overflow:hidden;margin-top:24px}
+body.home .h-hello{margin:0;width:100%;text-align:center;white-space:nowrap;line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:-.025em;font-size:10vw}
+body.home .h-hello span{display:inline-block;padding:0 .04em}
+body.home .h-bottom{position:relative;z-index:12;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 24px 28px}
+body.home .h-pitch{margin:0;max-width:160px;font-weight:300;text-transform:uppercase;letter-spacing:.025em;line-height:1.375;font-size:clamp(.75rem,1.4vw,1.5rem);color:#D7E2EA;text-wrap:initial}
+body.home .h-pitch span{display:block;margin-top:6px;opacity:.7}
+body.home .h-buy{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+body.home .h-anki{color:#D7E2EA;font-weight:300;font-size:clamp(.75rem,1vw,.95rem);text-underline-offset:3px;padding:4px 0}
+body.home .hero-portrait-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;width:400px;touch-action:pan-y}
+body.home .hero-portrait-inner{position:relative;will-change:transform}
+body.home .hero-portrait-inner .fan{max-width:66%;margin:0 auto}
+body.home .hero-portrait-inner .fan img{box-shadow:0 24px 60px rgba(0,0,0,.65)}
+@media (min-width:640px){
+  body.home .h-pill{padding:14px 40px;font-size:14px}
+  body.home .h-ghost{padding:14px 40px;font-size:16px}
+  body.home .h-hello-wrap{margin-top:16px}
+  body.home .h-hello{font-size:10.7vw}
+  body.home .h-bottom{padding-bottom:32px}
+  body.home .h-pitch{max-width:220px}
+  body.home .hero-portrait-wrap{width:500px}
+}
+@media (min-width:768px){
+  body.home .h-pill{padding:16px 48px;font-size:16px}
+  body.home .h-nav{padding:32px 40px 0}
+  body.home .h-nav a,body.home .h-nav button{font-size:18px}
+  body.home .h-hello-wrap{margin-top:0}
+  body.home .h-hello{font-size:11.4vw}
+  body.home .h-bottom{padding:0 40px 40px}
+  body.home .h-pitch{max-width:260px}
+  body.home .hero-portrait-wrap{width:600px}
+}
+@media (min-width:1024px){
+  body.home .h-nav a,body.home .h-nav button{font-size:22.4px}
+  body.home .h-hello{font-size:12.5vw}
+  body.home .hero-portrait-wrap{width:clamp(640px,78vh,46vw)}
+}
+
+/* cover rows */
+body.home .h-rows{padding:96px 0 40px;display:grid;gap:12px;overflow-x:hidden;overflow-x:clip}
+body.home .h-row{display:flex;gap:12px;width:max-content;will-change:transform}
+body.home .h-row.r1{margin-left:-900px}
+body.home .h-row.r2{margin-left:-300px}
+body.home .h-tile{flex:none;display:block;height:270px;border-radius:16px;overflow:hidden;background:#161616}
+body.home .h-tile.cv{width:191px}
+body.home .h-tile.an{width:420px}
+body.home .h-tile img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@media (min-width:640px){body.home .h-rows{padding-top:128px}}
+@media (min-width:768px){body.home .h-rows{padding-top:160px}}
+
+/* shop cards */
+body.home .h-shop{padding:80px 20px 0}
+body.home .h-shop .h-title{margin-bottom:64px}
+body.home .h-cards{max-width:1180px;margin:0 auto}
+body.home .h-card{position:sticky;top:calc(96px + var(--i) * 28px);margin-bottom:15vh;transform-origin:top center;border:2px solid #D7E2EA;border-radius:40px;background:#0C0C0C;padding:16px;display:grid;gap:16px}
+body.home .h-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+body.home .h-num{font-weight:900;line-height:1;font-size:clamp(3rem,10vw,140px);color:#D7E2EA}
+body.home .h-card-id{flex:1 1 260px;display:grid;gap:4px}
+body.home .h-card-id small{font-weight:300;text-transform:uppercase;letter-spacing:.1em;font-size:13px;opacity:.7}
+body.home .h-card-id h3{font-weight:500;text-transform:uppercase;letter-spacing:0;line-height:1.1;font-size:clamp(1.1rem,2.4vw,2.1rem)}
+body.home .h-card-id p{font-weight:300;font-size:clamp(.85rem,1.3vw,1.05rem);line-height:1.5;opacity:.7;max-width:52ch}
+body.home .h-card-act{display:flex;flex-direction:column;align-items:center;gap:10px}
+body.home .h-card-pics{display:grid;grid-template-columns:2fr 3fr;gap:12px}
+body.home .h-card-pics .c1{display:grid;gap:12px;grid-template-rows:clamp(110px,18vh,230px) clamp(140px,26vh,340px)}
+body.home .h-card-pics .c2{min-height:0;position:relative}
+body.home .h-card-pics img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:40px;display:block;background:#161616}
+body.home .h-card-pics .c2 img{position:absolute;inset:0}
+body.home .h-card-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.home .h-card-posters .poster{aspect-ratio:auto;height:clamp(250px,44vh,560px);border-radius:40px;padding:22px}
+@media (max-width:639px){
+  body.home .h-card-posters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.home .h-card-posters .poster:nth-child(3){display:none}
+  body.home .h-card-posters .poster{border-radius:28px;padding:14px}
+  body.home .h-card-pics img{border-radius:28px}
+  body.home .h-card-act{flex-direction:row;flex-wrap:wrap}
+}
+@media (min-width:640px){body.home .h-card{border-radius:50px;padding:24px}}
+@media (min-width:768px){body.home .h-card{top:calc(128px + var(--i) * 28px);border-radius:60px;padding:32px}}
+
+/* the booklets list */
+body.home .h-list{background:#fff;color:#0C0C0C;border-radius:40px 40px 0 0;padding:80px 20px 120px}
+body.home .h-list .h-title{color:#0C0C0C;margin-bottom:64px}
+body.home .h-items{max-width:64rem;margin:0 auto;border-bottom:1px solid rgba(12,12,12,.15)}
+body.home .h-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:20px 0;border-top:1px solid rgba(12,12,12,.15);text-decoration:none;color:inherit}
+body.home .h-item .n{font-weight:900;line-height:1;font-size:clamp(2.5rem,6vw,80px);min-width:1.25em}
+body.home .h-item b{display:block;font-weight:500;text-transform:uppercase;font-size:clamp(1rem,2.2vw,1.6rem);line-height:1.2}
+body.home .h-item .d{display:block;margin-top:4px;font-weight:300;opacity:.6;line-height:1.5;font-size:clamp(.85rem,1.4vw,1.1rem)}
+body.home .h-item .pr{background:#0C0C0C;color:#fff;border-radius:999px;padding:8px 18px;font-weight:500;white-space:nowrap;transition:background .2s}
+body.home .h-item:hover .pr,body.home .h-item:focus-visible .pr{background:#B600A8}
+body.home .h-small{max-width:64rem;margin:28px auto 0;font-size:14px;font-weight:300;opacity:.65}
+@media (min-width:640px){body.home .h-list{border-radius:50px 50px 0 0;padding-top:96px}}
+@media (min-width:768px){body.home .h-list{border-radius:60px 60px 0 0;padding-top:128px}}
+
+/* about */
+body.home .h-about{position:relative;z-index:1;background:#0C0C0C;border-radius:40px 40px 0 0;margin-top:-40px;min-height:100vh;padding:80px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:64px;overflow:hidden}
+body.home .h-about-text{display:flex;flex-direction:column;align-items:center;gap:40px}
+body.home .h-reveal{max-width:560px;text-align:center;font-weight:500;line-height:1.625;font-size:clamp(1rem,2vw,1.35rem);color:#D7E2EA}
+body.home .h-reveal .ch{opacity:.2}
+body.home .h-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}
+body.home .h-chips span{border:1px solid rgba(215,226,234,.4);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:300}
+body.home .h-deco{position:absolute;pointer-events:none}
+body.home .h-deco img{width:100%;display:block}
+body.home .h-deco.tl{top:4%;left:1%;width:120px}
+body.home .h-deco.tr{top:4%;right:1%;width:120px}
+body.home .h-deco.bl{bottom:8%;left:3%;width:100px}
+body.home .h-deco.br{bottom:8%;right:3%;width:130px}
+@media (min-width:640px){
+  body.home .h-about{border-radius:50px 50px 0 0;margin-top:-48px;gap:80px}
+  body.home .h-about-text{gap:56px}
+  body.home .h-deco.tl{left:2%;width:160px} body.home .h-deco.tr{right:2%;width:160px}
+  body.home .h-deco.bl{left:6%;width:140px} body.home .h-deco.br{right:6%;width:170px}
+}
+@media (min-width:768px){
+  body.home .h-about{border-radius:60px 60px 0 0;margin-top:-56px;gap:96px}
+  body.home .h-about-text{gap:64px}
+  body.home .h-deco.tl{left:4%;width:210px} body.home .h-deco.tr{right:4%;width:210px}
+  body.home .h-deco.bl{left:10%;width:180px} body.home .h-deco.br{right:10%;width:220px}
+}
+
+body.home footer{margin-top:0}
+
+/* colour: the site's own palette (cobalt, marigold, ink and the genre colours) on the home view */
+body.home{background:#0F0E24;color:#fff}
+body.home .h-pill{background:linear-gradient(123deg,#FF7A1A 0%,#FFB800 45%,#FF4FA3 100%);box-shadow:0 6px 0 #0F0E24;outline:2px solid #0F0E24;outline-offset:-2px;color:#0F0E24;font-weight:600}
+body.home .h-pill:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.home .h-hero{background:radial-gradient(120% 90% at 50% 45%,#5a67ff 0%,#2B3BFF 55%,#1b27c9 100%);border-radius:0 0 40px 40px}
+body.home .h-hero .hero-heading{background:linear-gradient(180deg,#FFE08A 0%,#FFB800 100%);-webkit-background-clip:text;background-clip:text}
+body.home .h-nav a,body.home .h-nav button,body.home .h-pitch,body.home .h-anki{color:#fff}
+body.home .h-shop .hero-heading{background:linear-gradient(180deg,#fff 0%,#FFB800 100%);-webkit-background-clip:text;background-clip:text}
+body.home .h-card{border-color:#0F0E24;box-shadow:0 -10px 40px rgba(15,14,36,.35)}
+body.home .h-card:nth-child(1){background:#FFB800;color:#0F0E24}
+body.home .h-card:nth-child(2){background:#8D4BFF;color:#fff}
+body.home .h-card:nth-child(3){background:#FF3B4E;color:#fff}
+body.home .h-card .h-num{color:inherit}
+body.home .h-card-id small,body.home .h-card-id p{opacity:.85}
+body.home .h-card .h-pill{background:#0F0E24;color:#fff;box-shadow:none;outline-color:#fff}
+body.home .h-card .h-ghost{border-color:currentColor;color:inherit}
+body.home .h-card .h-more{color:inherit}
+body.home .h-card-pics img{background:rgba(15,14,36,.2)}
+body.home .h-list{color:#0F0E24}
+body.home .h-list .h-title{color:#2B3BFF}
+body.home .h-item:nth-child(6n+1) .n{color:#FF3B4E} body.home .h-item:nth-child(6n+2) .n{color:#2B3BFF}
+body.home .h-item:nth-child(6n+3) .n{color:#00B877} body.home .h-item:nth-child(6n+4) .n{color:#FF4FA3}
+body.home .h-item:nth-child(6n+5) .n{color:#8D4BFF} body.home .h-item:nth-child(6n) .n{color:#FF7A1A}
+body.home .h-item .pr{background:#2B3BFF}
+body.home .h-item:hover .pr,body.home .h-item:focus-visible .pr{background:#FFB800;color:#0F0E24}
+body.home .h-about{background:#00B877;color:#0F0E24}
+body.home .h-about .hero-heading{background:none;-webkit-text-fill-color:#0F0E24;color:#0F0E24}
+body.home .h-reveal{color:#0F0E24}
+body.home .h-chips span{border-color:#0F0E24;font-weight:500}
+body.home .h-about .h-ghost{border-color:#0F0E24;color:#0F0E24}
+body.home .h-about .h-ghost:hover{background:rgba(15,14,36,.1)}
+body.home .h-about :focus-visible{outline-color:#0F0E24}
+
+/* hero stage: the 3D head sits between the name and the bottom line, so it never covers either */
+body.home .hero-portrait-wrap{position:relative;left:auto;top:auto;transform:none;width:auto;flex:1 1 0;min-height:0;display:flex;justify-content:center;touch-action:pan-y}
+body.home .hero-portrait-inner{position:absolute;inset:0;margin:0 auto;max-width:900px}
+body.home #heroStage{position:relative;width:100%;height:100%}
+body.home #heroModel{position:absolute;inset:0;width:100%;height:100%;display:block}
+body.home #heroModel[hidden],body.home .fan[hidden]{display:none}
+body.home .hero-portrait-inner .fan{position:absolute;inset:8% 0;margin:0;justify-self:stretch;max-width:none;aspect-ratio:auto;width:100%;height:auto}
+body.home .hero-portrait-inner .fan img{width:auto;max-width:none;height:78%}
+
+@media (prefers-reduced-motion:reduce){
+  body.home .fade-in{opacity:1;transform:none;transition:none}
+  body.home .h-reveal .ch{opacity:1}
+  body.home .h-pill{transition:none}
+}
 </style>
 </head>
 <body>
@@ -563,57 +754,93 @@ const pages = {
     const aids = bundle && (/(\d[\d,]*) memory aids/.exec(bundle.text) || [])[1];
     const num = x => { const m = /^£(\d+(?:\.\d+)?)$/.exec(x.price || ""); return m ? +m[1] : NaN; };
     const total = singles.reduce((a, x) => a + num(x), 0), setPrice = bundle ? num(bundle) : NaN;
-    const one = singles.length && singles.every(x => x.price === singles[0].price) ? singles[0].price : "";
     const name = x => x.title.replace(/^UKMLA Mnemonics\s*\d*\s*[·:]?\s*/, "") || x.title;
-    const count = x => (/(\d+) memory aids/.exec(x.text) || [])[1];
-    const setBtn = bundle && bundle.buy ? `<a class="btn pop" href="${bundle.buy}" target="_blank" rel="noopener">Get all ${singles.length} for ${bundle.price}</a>` : `<a class="btn pop" href="#shop">See the e-books</a>`;
+    const to = u => u ? ` href="${u}" target="_blank" rel="noopener"` : ` href="#shop"`;
+    const pad = i => String(i + 1).padStart(2, "0");
+    const gone = `onerror="this.closest('a,div').remove()"`;
+    const ANKI_BUY = "https://payhip.com/b/plTer";
     const fan = singles.filter(x => x.img).slice(0, 3);
-    const p = hero(), latest = [p, ...POSTS.filter(x => x !== p)].filter(Boolean).slice(0, 4);
-    return `<section class="wrap" id="studyhub"><div class="offer" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-        <a href="anki.html"><img src="anki/home.png" alt="The Study Hub home screen inside Anki" loading="lazy" style="border-radius:14px;max-width:none"></a>
-        <div><h2 style="font-size:clamp(36px,5vw,64px)">Study Hub for Anki, £5</h2>
-          <p>The add-on I built for my own revision: a proper dashboard, a syllabus checklist, focus sessions and a tutor on every card. All proceeds go to UK air ambulance and humanitarian aid charities.</p>
-          <div class="actions"><a class="btn pop" href="https://payhip.com/b/plTer" target="_blank" rel="noopener">Get it for £5</a><a class="btn ghost" href="anki.html">See what it does</a></div>
-          <small>An add-on for Anki on a computer, built and tested on Windows. Checkout opens on Payhip.</small></div>
-      </div></section>
-      <div class="wrap">
-      <div class="screen play home-hero" style="--g:#2B3BFF;--on:#fff">
-        <div class="bar"><span>Medic Hero presents</span><em>UKMLA Mnemonics</em></div>
-        <div class="screen-body">
-          <div style="display:grid;gap:22px">
-            <h1>${aids ? aids + " memory aids for the UKMLA" : "Memory aids for the UKMLA"}</h1>
-            <p class="lede">${singles.length} PDF booklets mapped to the GMC MLA content map, written by a final-year medical student sitting the same exam.</p>
-            <div class="actions">${setBtn}${singles.length ? `<button class="btn ghost" type="button" data-jump="deal">${one ? "Choose one for " + one : "Choose a booklet"}</button>` : ""}</div>
-            <p class="note">Checkout opens on Payhip. Your PDF downloads as soon as you pay.</p>
-          </div>
-          ${fan.length === 3 ? `<div class="fan" aria-hidden="true">
-            <img src="${fan[2].img}" alt="" style="--x:34%;--y:4%;--r:11deg">
-            <img src="${fan[1].img}" alt="" style="--x:-34%;--y:4%;--r:-11deg">
-            <img src="${fan[0].img}" alt="" style="--x:0%;--y:-3%;--r:0deg">
-          </div>` : ""}
+    const p = hero(), latest = [p, ...POSTS.filter(x => x !== p)].filter(Boolean).slice(0, 3);
+    const setBuy = bundle && bundle.buy;
+
+    // cover rows: every book cover, with the Anki screenshots mixed in
+    const covers = BOOKS.filter(x => x.img).map(x => [`cv"${to(x.buy)}`, x.img, name(x) + " booklet cover"]);
+    const shots = [["home","Study Hub home screen"],["checklist","Syllabus checklist"],["question","A question in Study Hub"],["askanki","The tutor on a card"],["boss","A focus session"],["proof","Study Hub results"]]
+      .map(([f, alt]) => [`an" href="anki.html"`, `anki/${f}.png`, alt]);
+    const tiles = []; let s = 0;
+    covers.forEach((c, i) => { tiles.push(c); if(i % 2 === 1 && s < shots.length) tiles.push(shots[s++]); });
+    while(s < shots.length) tiles.push(shots[s++]);
+    const half = Math.ceil(tiles.length / 2);
+    const strip = list => [0, 1, 2].map(k => list.map(([a, src, alt]) =>
+      `<a class="h-tile ${a}${k ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="${src}" alt="${k ? "" : alt}" loading="lazy" ${gone}></a>`).join("")).join("");
+
+    const text = `I'm Shumile. ${SITE.aboutLede} ${String(SITE.aboutText).split(/\n\s*\n/)[0] || ""}`.trim();
+    const reveal = [...text].map(c => /\s/.test(c) ? " " : `<span class="ch">${esc(c)}</span>`).join("");
+
+    const cards = [
+      setBuy ? `<div class="h-card-top"><span class="h-num">#N#</span>
+          <div class="h-card-id"><small>PDF booklets</small><h3>UKMLA Mnemonics, the complete set</h3>
+            <p>${total > setPrice ? `Buying them one at a time comes to £${total}. ` : ""}The set is one download${aids ? " with all " + aids + " memory aids" : ""}, plus the bedside examination routines.</p></div>
+          <div class="h-card-act"><a class="h-pill contact-btn"${to(bundle.buy)}>Get the set for ${bundle.price}</a><a class="h-more" href="ukmla-mnemonics.html">Read about each booklet</a></div></div>
+        <div class="h-card-pics"><div class="c1">${fan.slice(0, 2).map(x => `<img src="${x.img}" alt="${name(x)} booklet cover" loading="lazy">`).join("")}</div>
+          <div class="c2">${bundle.img ? `<img src="${bundle.img}" alt="The complete set of UKMLA Mnemonics booklets" loading="lazy">` : ""}</div></div>` : "",
+      `<div class="h-card-top"><span class="h-num">#N#</span>
+          <div class="h-card-id"><small>Anki add-on</small><h3>Study Hub for Anki, £5</h3>
+            <p>A proper dashboard, a syllabus checklist, focus sessions and a tutor on every card. All proceeds go to UK air ambulance and humanitarian aid charities. An add-on for Anki on a computer, built and tested on Windows.</p></div>
+          <div class="h-card-act"><a class="h-pill contact-btn"${to(ANKI_BUY)}>Get it for £5</a><a class="h-more" href="anki.html">See what it does</a></div></div>
+        <div class="h-card-pics"><div class="c1"><img src="anki/checklist.png" alt="The syllabus checklist" loading="lazy"><img src="anki/question.png" alt="A question in Study Hub" loading="lazy"></div>
+          <div class="c2"><img src="anki/home.png" alt="The Study Hub home screen inside Anki" loading="lazy"></div></div>`,
+      `<div class="h-card-top"><span class="h-num">#N#</span>
+          <div class="h-card-id"><small>Free, weekly</small><h3>Medic Hero, the series</h3><p>${esc(SITE.tagline)}</p></div>
+          <div class="h-card-act"><a class="h-ghost" href="#blog">See every episode</a></div></div>
+        <div class="h-card-posters">${latest.map(poster).join("")}</div>`
+    ].filter(Boolean);
+
+    return `<section class="h-hero">
+        <nav class="h-nav fade-in" style="--fade-y:-20px" data-delay="0" aria-label="Main">
+          <button type="button" data-jump="shop-cards">Booklets</button><a href="anki.html">Anki</a><a href="#blog">Episodes</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="h-hello-wrap fade-in" style="--fade-y:40px" data-delay="150"><p class="h-hello" aria-hidden="true"><span class="hero-heading">Hi, I&rsquo;m Shumile</span></p></div>
+        <div class="hero-portrait-wrap" id="magnetWrap">
+          <div class="hero-portrait-inner fade-in" id="magnetInner" style="--fade-y:30px" data-delay="600"><div id="heroStage">
+            ${fan.length === 3 ? `<div class="fan" id="faceFan" aria-hidden="true">
+              <img src="${fan[2].img}" alt="" style="--x:34%;--y:4%;--r:11deg">
+              <img src="${fan[1].img}" alt="" style="--x:-34%;--y:4%;--r:-11deg">
+              <img src="${fan[0].img}" alt="" style="--x:0%;--y:-3%;--r:0deg">
+            </div>` : ""}
+            <canvas id="heroModel" hidden aria-label="A 3D model of a medical student that turns to follow your cursor" role="img"></canvas>
+          </div></div>
         </div>
-        <div class="bar"><span>For AKT and CPSA revision</span><em>Swipe through the set below</em></div>
-      </div></div>
-      ${singles.length ? `<section class="wrap" id="deal"><div class="head"><h2>${singles.length} booklets, one for each part of the exam</h2><p>Buy the one you're weakest on, or take the lot. Swipe sideways to see them all, and tap a cover to buy it.</p></div>
-        <div class="deal-grid" id="dealGrid">${singles.map(x => `<a class="bk" href="${x.buy || "#shop"}"${x.buy ? ' target="_blank" rel="noopener"' : ""}>
-          ${x.img ? `<img src="${x.img}" alt="${name(x)} mnemonics booklet cover" loading="lazy" width="640" height="906">` : `<div class="cover" style="${style(x.genre)}"><h3>${name(x)}</h3></div>`}
-          <b>${name(x)}</b><span>${[count(x) ? count(x) + " memory aids" : "", x.price].filter(Boolean).join(", ")}</span></a>`).join("")}</div></section>` : ""}
-      ${bundle ? `<section class="wrap" id="offer"><div class="offer">
-        ${bundle.img ? `<img src="${bundle.img}" alt="The complete set of UKMLA Mnemonics booklets" loading="lazy">` : ""}
-        <div><h2>All ${singles.length} for ${bundle.price}</h2>
-          <p>${total > setPrice ? `Buying them one at a time comes to £${total}. ` : ""}The set is one download${aids ? " with all " + aids + " memory aids" : ""}, plus the bedside examination routines.</p>
-          <div class="actions">${bundle.buy ? `<a class="btn pop" href="${bundle.buy}" target="_blank" rel="noopener">Get the set for ${bundle.price}</a>` : ""}<a class="btn ghost" href="ukmla-mnemonics.html">Read about each booklet</a></div>
-          <small>PDF e-books sold through Payhip. For exam revision only, not for patient care. Not affiliated with the GMC.</small></div>
-      </div></section>` : ""}
-      <section class="wrap two">
-        <div class="prose"><h2 style="font-size:clamp(34px,5vw,52px)">Written by a student, for the exam I'm sitting too</h2>
-          <p>I'm Shumile. ${esc(SITE.aboutLede)}</p>
-          ${SITE.badges.length ? `<div class="badges">${SITE.badges.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}
-          <div class="actions"><a class="btn" href="#about">More about me</a></div></div>
-        <div class="prose series"><h2 style="font-size:clamp(34px,5vw,52px)">There's a series too</h2>
-          <p>${esc(SITE.tagline)}</p>
-          ${latest.length ? `<div class="wall">${latest.slice(0, 2).map(poster).join("")}</div>` : ""}
-          <div class="actions"><a class="btn" href="#blog">See every episode</a></div></div>
+        <div class="h-bottom">
+          <h1 class="h-pitch fade-in" style="--fade-y:20px" data-delay="350">${aids ? aids + " memory aids for the UKMLA" : "Memory aids for the UKMLA"}<span>by a final-year medic sitting the same exam</span></h1>
+          <div class="h-buy fade-in" style="--fade-y:20px" data-delay="500">
+            ${setBuy ? `<a class="h-pill contact-btn"${to(bundle.buy)}>Get all ${singles.length} for ${bundle.price}</a>` : `<a class="h-pill contact-btn" href="#shop">See the e-books</a>`}
+            <a class="h-anki"${to(ANKI_BUY)}>Study Hub for Anki, £5</a>
+          </div>
+        </div>
+      </section>
+      ${tiles.length ? `<section class="h-rows" aria-label="Booklet covers and Study Hub screens">
+        <div class="h-row r1">${strip(tiles.slice(0, half))}</div>
+        <div class="h-row r2">${strip(tiles.slice(half))}</div>
+      </section>` : ""}
+      <section class="h-shop" id="shop-cards">
+        <h2 class="h-title hero-heading fade-in" style="--fade-y:40px">The shop</h2>
+        <div class="h-cards">${cards.map((c, i) => `<article class="h-card" style="--i:${i}">${c.replace("#N#", pad(i))}</article>`).join("")}</div>
+      </section>
+      ${singles.length ? `<section class="h-list" id="deal">
+        <h2 class="h-title fade-in" style="--fade-y:40px">${singles.length} booklets</h2>
+        <div class="h-items">${singles.map((x, i) => `<a class="h-item fade-in" data-delay="${Math.min(i, 5) * 60}"${to(x.buy)}>
+          <span class="n">${pad(i)}</span><span><b>${name(x)}</b><span class="d">${x.text}</span></span><span class="pr">${x.price || "See it"}</span></a>`).join("")}</div>
+        <p class="h-small">PDF e-books sold through Payhip. Your PDF downloads as soon as you pay. For exam revision only, not for patient care. Not affiliated with the GMC.</p>
+      </section>` : ""}
+      <section class="h-about">
+        <div class="h-deco tl"></div><div class="h-deco bl"></div><div class="h-deco tr"></div><div class="h-deco br"></div>
+        <div class="h-about-text">
+          <h2 class="h-title hero-heading fade-in" style="--fade-y:40px">About me</h2>
+          <p class="h-reveal">${reveal}</p>
+          ${SITE.badges.length ? `<div class="h-chips">${SITE.badges.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+        </div>
+        <a class="h-ghost" href="#about">More about me</a>
       </section>`;
   },
   blog(){
@@ -721,9 +948,10 @@ function postPage(id){
 const HOME_TITLE = document.title, PAGE_TITLES = {blog:"Episodes: medicine, travel and business | Medic Hero", shop:"UKMLA Mnemonics e-books: 13 PDF revision booklets | Medic Hero", watch:"Watch Medic Hero: films and days in the life", about:"About Shumile Chishty | Medic Hero", contact:"Contact | Medic Hero"};
 function render(){
   const h = (location.hash||"#home").slice(1);
-  if(h==="subscribe"){ if(!view.dataset.r){ view.innerHTML = pages.home(); view.dataset.r = 1; } focusSub(); return; }
+  if(h==="subscribe"){ if(!view.dataset.r){ document.body.classList.add("home"); view.innerHTML = pages.home(); view.dataset.r = 1; homeFx(); } focusSub(); return; }
   const isPost = h.startsWith("post-");
   const name = isPost ? "blog" : (pages[h] ? h : "home");
+  document.body.classList.toggle("home", name === "home" && !isPost);
   view.innerHTML = isPost ? postPage(h.slice(5)) : pages[name](); view.dataset.r = 1;
   const hp = isPost && POSTS.find(p => p.id === h.slice(5));
   document.title = hp ? hp.title + " | Medic Hero" : (PAGE_TITLES[name] || HOME_TITLE);
@@ -733,7 +961,7 @@ function render(){
   window.scrollTo(0,0);
   document.querySelector(".preview").hidden = live;
   paintFooter(); paintDock(isPost && POSTS.find(p => p.id === h.slice(5)));
-  paintBuybar(name === "home" && !isPost); dealMeasure();
+  paintBuybar(name === "home" && !isPost); dealMeasure(); homeFx();
   if(window.mhTrack) mhTrack.view(isPost ? h : name);
 }
 function paintFooter(){
@@ -786,7 +1014,7 @@ function fxTick(){
   }
   const bar = $("#buybar");
   if(bar.firstChild){
-    const hero = document.querySelector(".home-hero"), offer = $("#offer"), foot = document.querySelector("footer");
+    const hero = document.querySelector(".h-hero"), offer = $("#shop-cards"), foot = document.querySelector("footer");
     const past = hero && hero.getBoundingClientRect().bottom < 60;
     const seen = el => { if(!el) return false; const r = el.getBoundingClientRect(); return r.top < vh - 80 && r.bottom > 80; };
     bar.classList.toggle("on", !!past && !seen(offer) && !seen(foot));
@@ -796,6 +1024,128 @@ let fxWait = false;
 addEventListener("scroll", () => { if(fxWait) return; fxWait = true; requestAnimationFrame(() => { fxWait = false; fxTick(); }); }, {passive:true});
 addEventListener("resize", dealMeasure); addEventListener("load", dealMeasure);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(dealMeasure);
+
+// ===== 3D HEAD =====
+// A 3D model of a med student in the hero. It turns on its upright axis to face the cursor, nods a little
+// up and down, can be dragged to spin right round, and sways gently when nobody is touching the page.
+// The 3D library is fetched only when the home view is shown. If anything fails, the cover fan stays.
+const HEAD_MODEL = "model/medstudent.glb";
+function startHead(){
+  const stage = document.getElementById("heroStage"), canvas = document.getElementById("heroModel"), fan = document.getElementById("faceFan");
+  if(!stage || !canvas) return null;
+  const ac = new AbortController(), signal = ac.signal, still = calm.matches;
+  let alive = true, renderer = null, seen = null, sized = null;
+  window.__headCount = (window.__headCount || 0) + 1;
+  const stop = () => {
+    if(!alive) return; alive = false; ac.abort(); window.__headCount--;
+    if(seen) seen.disconnect(); if(sized) sized.disconnect();
+    if(renderer){ renderer.dispose(); renderer.forceContextLoss(); }
+  };
+  const giveUp = () => { canvas.hidden = true; if(fan) fan.hidden = false; stop(); };
+  (async () => {
+    try{
+      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/+esm");
+      const {GLTFLoader} = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm");
+      if(!alive) return;
+      const gltf = await new GLTFLoader().loadAsync(HEAD_MODEL);
+      if(!alive) return;
+      renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, .1, 50);
+      camera.position.set(0, 0, 5.2);
+      // centre the model on its own axis and scale it to a fixed height
+      const model = gltf.scene, box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+      model.position.sub(mid);
+      const pivot = new THREE.Group(); pivot.add(model); pivot.scale.setScalar(2.2 / Math.max(size.x, size.y, size.z)); scene.add(pivot);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x2B3BFF, 1.5));
+      const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 3, 4); scene.add(key);
+      const rim = new THREE.DirectionalLight(0xFFB800, 1.6); rim.position.set(-3, 1, -3); scene.add(rim);
+
+      const fitSize = () => { const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = 5.2 / Math.min(1, camera.aspect * 1.25); camera.updateProjectionMatrix(); };
+      sized = new ResizeObserver(fitSize); sized.observe(stage); fitSize();
+      let visible = true; seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); seen.observe(canvas);
+
+      // where the head wants to face: toward the cursor, measured from the middle of the stage
+      let wantYaw = 0, wantPitch = 0, yaw = 0, pitch = 0, spin = 0, spinV = 0, lastInput = -1e9, drag = null;
+      const clamp = (v, a) => Math.max(-a, Math.min(a, v));
+      addEventListener("pointermove", e => {
+        const r = stage.getBoundingClientRect(); lastInput = performance.now();
+        wantYaw = clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), 1) * .75;
+        wantPitch = clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2), 1) * .3;
+        if(drag){ const dx = e.clientX - drag.x; drag.x = e.clientX; spin += dx * .012; spinV = dx * .012 * 60; }
+      }, {signal});
+      canvas.addEventListener("pointerdown", e => { drag = {x:e.clientX}; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; }, {signal});
+      const drop = () => { if(drag){ drag = null; canvas.style.cursor = "grab"; } };
+      addEventListener("pointerup", drop, {signal}); addEventListener("pointercancel", drop, {signal});
+      canvas.addEventListener("webglcontextlost", () => { if(alive) giveUp(); }, {signal});
+
+      canvas.hidden = false; canvas.style.cursor = "grab"; if(fan) fan.hidden = true;
+      let last = performance.now();
+      const frame = now => {
+        if(!alive) return; requestAnimationFrame(frame);
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
+        if(!visible) return;
+        const idle = now - lastInput > 3000 && !still;
+        const ty = idle ? Math.sin(now * .0007) * .55 : wantYaw, tp = idle ? Math.sin(now * .0011) * .06 : wantPitch;
+        const k = 1 - Math.exp(-dt * 6);
+        yaw += (ty - yaw) * k; pitch += (tp - pitch) * k;
+        if(!drag){ spin += spinV * dt; spinV *= Math.exp(-dt * 2.5);        // a flick keeps turning, then the head comes back round to face front
+          const home = Math.round(spin / (Math.PI * 2)) * Math.PI * 2; if(Math.abs(spinV) < .6) spin += (home - spin) * (1 - Math.exp(-dt * 3)); }
+        pivot.rotation.set(pitch, yaw + spin, 0);
+        renderer.render(scene, camera);
+      };
+      requestAnimationFrame(frame);
+    }catch(e){ if(alive) giveUp(); }
+  })();
+  return stop;
+}
+
+// Home view effects: fades, the headline fit, sliding cover rows, stacking cards and the letter-by-letter text.
+// Set up after each home render and torn down before the next render of any view.
+let fxOff = null;
+function homeFx(){
+  if(fxOff){ fxOff(); fxOff = null; }
+  if(!document.body.classList.contains("home")) return;
+  const ac = new AbortController(), still = calm.matches, clamp = v => Math.max(0, Math.min(1, v));
+  const fades = [...view.querySelectorAll(".fade-in")];
+  let io = null;
+  if(still || !("IntersectionObserver" in window)) fades.forEach(el => el.classList.add("in"));
+  else {
+    io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return;
+      e.target.style.transitionDelay = (+e.target.dataset.delay || 0) + "ms"; e.target.classList.add("in"); io.unobserve(e.target); }), {rootMargin:"50px"});
+    fades.forEach(el => io.observe(el));
+  }
+  const hello = view.querySelector(".h-hello"), word = hello && hello.firstElementChild;
+  const fit = () => { if(!word) return; hello.style.fontSize = "";
+    const room = hello.clientWidth * .97, w = word.offsetWidth;
+    if(w > room) hello.style.fontSize = parseFloat(getComputedStyle(hello).fontSize) * room / w + "px"; };
+  const rows = view.querySelector(".h-rows"), r1 = rows && rows.children[0], r2 = rows && rows.children[1];
+  const cards = [...view.querySelectorAll(".h-card")];
+  const rev = view.querySelector(".h-reveal"), chs = rev ? [...rev.querySelectorAll(".ch")] : [];
+  let lit = 0;
+  const tick = () => {
+    const vh = innerHeight;
+    if(r1 && r2){ const off = (scrollY - (rows.getBoundingClientRect().top + scrollY) + vh) * .3 - 200;
+      r1.style.transform = `translateX(${off}px)`; r2.style.transform = `translateX(${-off}px)`; }
+    cards.forEach((c, i) => { const nx = cards[i + 1]; if(!nx) return;
+      const stick = (innerWidth >= 768 ? 128 : 96) + (i + 1) * 28;
+      c.style.scale = 1 - (cards.length - 1 - i) * .03 * clamp((vh - nx.getBoundingClientRect().top) / (vh - stick)); });
+    if(chs.length){ const r = rev.getBoundingClientRect(), at = clamp((vh * .8 - r.top) / (vh * .6 + r.height)) * chs.length;
+      const lo = Math.max(0, Math.floor(Math.min(at, lit)) - 1), hi = Math.min(chs.length, Math.ceil(Math.max(at, lit)) + 1);
+      for(let i = lo; i < hi; i++) chs[i].style.opacity = .2 + .8 * clamp(at - i);
+      lit = at; }
+  };
+  fit(); addEventListener("resize", fit, {signal:ac.signal});
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if(!ac.signal.aborted) fit(); });
+  if(!still){
+    let wait = false; const queue = () => { if(wait) return; wait = true; requestAnimationFrame(() => { wait = false; if(!ac.signal.aborted) tick(); }); };
+    addEventListener("scroll", queue, {passive:true, signal:ac.signal}); addEventListener("resize", queue, {signal:ac.signal});
+    tick();
+  }
+  const stopFace = startHead();
+  fxOff = () => { ac.abort(); if(io) io.disconnect(); if(stopFace) stopFace(); };
+}
 
 function focusSub(){ $("#subscribe").scrollIntoView(); $("#subEmail").focus({preventScroll:true}); }
 
