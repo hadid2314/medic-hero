@@ -345,8 +345,9 @@ body.home .hero-portrait-inner .fan img{box-shadow:0 24px 60px rgba(0,0,0,.65)}
 .brand{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
 .brand strong,.brand span{grid-column:2}
 .brand .brand-head{grid-column:1;grid-row:1/3;width:54px;height:54px;margin:-8px 0;display:block}
-.brand-head:has(canvas[hidden]){display:none}
-.brand-head canvas{width:100%;height:100%;display:block}
+.brand .brand-head{position:relative}
+.brand-head canvas,.brand-head img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.brand-head canvas[hidden],.brand-head canvas:not([hidden]) ~ img{display:none}
 
 /* what I make: one tile per thing on offer, in place of the old sliding picture rows */
 body.home .h-offer{max-width:1220px;margin:0 auto;padding:88px 20px 8px}
@@ -487,6 +488,10 @@ body.home #heroStage{position:relative;width:100%;height:100%}
 @media (min-width:768px){body.home .h-bottom{position:absolute;left:0;right:0;bottom:0;pointer-events:none}body.home .h-bottom>*{pointer-events:auto}}
 body.home #heroModel{position:absolute;inset:0;width:100%;height:100%;display:block}
 body.home #heroModel[hidden],body.home .fan[hidden]{display:none}
+/* the still picture of the figure: shown at once, sized to match the live model, hidden once the model is drawn */
+body.home #heroStage{container-type:size}
+body.home .h-poster{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(100cqh,125cqw);width:auto;aspect-ratio:1;max-width:none;display:block;pointer-events:none}
+body.home #heroModel:not([hidden]) ~ .h-poster{display:none}
 body.home .hero-portrait-inner .fan{position:absolute;inset:8% 0;margin:0;justify-self:stretch;max-width:none;aspect-ratio:auto;width:100%;height:auto}
 body.home .hero-portrait-inner .fan img{width:auto;max-width:none;height:78%}
 
@@ -500,7 +505,7 @@ body.home .hero-portrait-inner .fan img{width:auto;max-width:none;height:78%}
 <body>
 <div class="preview"><b>Preview build.</b> Posts, book details and videos are samples until Shumiile adds his own.</div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="#home"><span class="brand-head" id="navStage"><canvas id="navHead" hidden aria-hidden="true"></canvas></span><strong>Medic Hero</strong><span>by Shumiile J. Chishty</span></a>
+  <a class="brand" href="#home"><span class="brand-head" id="navStage"><canvas id="navHead" hidden aria-hidden="true"></canvas><img src="model/medstudent.webp" alt="" onerror="this.remove()"></span><strong>Medic Hero</strong><span>by Shumiile J. Chishty</span></a>
   <nav class="links" aria-label="Main">
     <a href="#home" data-nav="home">Home</a>
     <a href="#blog" data-nav="blog">Episodes</a>
@@ -813,12 +818,8 @@ const pages = {
         <div class="h-hello-wrap fade-in" style="--fade-y:40px" data-delay="150"><p class="h-hello" aria-hidden="true"><span class="hero-heading">Hi, I&rsquo;m Shumiile</span></p></div>
         <div class="hero-portrait-wrap" id="magnetWrap">
           <div class="hero-portrait-inner fade-in" id="magnetInner" style="--fade-y:30px" data-delay="600"><div id="heroStage">
-            ${fan.length === 3 ? `<div class="fan" id="faceFan" aria-hidden="true">
-              <img src="${fan[2].img}" alt="" style="--x:34%;--y:4%;--r:11deg">
-              <img src="${fan[1].img}" alt="" style="--x:-34%;--y:4%;--r:-11deg">
-              <img src="${fan[0].img}" alt="" style="--x:0%;--y:-3%;--r:0deg">
-            </div>` : ""}
             <canvas id="heroModel" hidden aria-label="A 3D model of a medical student that turns to follow your cursor" role="img"></canvas>
+            <img class="h-poster" src="model/medstudent.webp" alt="A 3D model of a medical student" onerror="this.remove()">
           </div></div>
         </div>
         <div class="h-bottom">
