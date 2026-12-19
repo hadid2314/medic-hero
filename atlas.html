@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://eilldlbssclhcooapxmt.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>The Foundations of Pathophysiology: know the what, master the why | Shumiile J. Chishty</title>
 <meta name="description" content="The Foundations of Pathophysiology is a free atlas being built by final-year medical student Shumiile J. Chishty. It explains every condition on the UKMLA content map, from the cell to the bedside.">
 <link rel="canonical" href="https://shumiile.com/atlas.html">
@@ -309,7 +311,6 @@ h1,h2,h3,#tagline{background:none !important;-webkit-text-fill-color:currentColo
 
 <footer><div class="wrap foot"><span>The Foundations of Pathophysiology, by Shumiile J. Chishty</span><nav aria-label="Footer"><a href="./">Home</a><a href="./#shop">Resources</a><a href="anki.html">Study Hub</a><a href="./#contact">Contact</a></nav></div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="track.js"></script>
 <script>
 document.body.classList.remove("no-js");
@@ -341,15 +342,16 @@ document.getElementById("links").addEventListener("click", e => { if(e.target.cl
 addEventListener("keydown", e => { if(e.key === "Escape" && nav.classList.contains("open")){ setMenu(false); btn.focus(); } });
 
 // Sign up: the same list as the weekly email.
-let sb = null; try { sb = window.supabase.createClient("https://eilldlbssclhcooapxmt.supabase.co", "sb_publishable_tViO-C9zdgKKgljn9vRkQg_TR3ZVqLQ"); } catch(e) {}
+const SB_KEY = "sb_publishable_tViO-C9zdgKKgljn9vRkQg_TR3ZVqLQ";
+const join = email => fetch("https://eilldlbssclhcooapxmt.supabase.co/rest/v1/subscribers", {method:"POST", headers:{apikey:SB_KEY, Authorization:"Bearer " + SB_KEY, "Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify({email})})
+  .then(r => r.ok ? {} : r.json().then(j => ({error:j || {}}), () => ({error:{}}))).catch(() => ({error:{}}));
 document.getElementById("joinForm").addEventListener("submit", e => {
   e.preventDefault();
   const input = document.getElementById("joinEmail"), out = document.getElementById("joinMsg"), email = input.value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ input.setAttribute("aria-invalid", "true"); out.textContent = email ? "That email looks incomplete. Check it and try again." : "Enter your email to join the list."; input.focus(); return; }
   input.removeAttribute("aria-invalid");
-  if(!sb){ out.textContent = "Sign ups aren't working right now. Try again later."; return; }
   out.textContent = "Adding you...";
-  sb.from("subscribers").insert({email}).then(({error}) => {
+  join(email).then(({error}) => {
     out.textContent = !error ? "You're on the list. The next email will reach " + email + "." : error.code === "23505" ? "You're already on the list." : "That didn't save. Check the email and try again.";
     if(!error) e.target.reset();
   });

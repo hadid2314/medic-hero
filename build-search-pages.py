@@ -12,6 +12,8 @@ the homepage does) and writes:
     sitemap.xml            every page on the site
     feed.xml               an RSS feed of the journal
     llms.txt               a short guide to the site for AI assistants
+    media/*.webp           a small copy of each photo used in an entry (needs Pillow: pip install pillow)
+    media-map.js           tells the site which small copy stands in for which uploaded photo
 
 Then upload the changed files with the rest of the site.
 """
@@ -28,6 +30,11 @@ ICON = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.
         '%3Ccircle cx=\'32\' cy=\'32\' r=\'23\' fill=\'none\' stroke=\'%23cc7440\' stroke-width=\'5\'/%3E%3Cpath d=\'M27 18h10v9h9v10h-9v9H27v-9h-9V27h9z\' fill=\'%23e3a91f\'/%3E%3C/svg%3E">')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">')
+CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; '
+       'style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src \'self\' data: https:; '
+       'media-src \'self\'; connect-src \'self\'; frame-src \'none\'; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
+       '<meta name="referrer" content="strict-origin-when-cross-origin">')
+LITE = {}
 esc = lambda s: html.escape(str(s or ""), quote=True)
 
 
@@ -46,7 +53,35 @@ def fetch_posts():
     url = re.search(r'const SB_URL\s*=\s*"([^"]+)"', src).group(1)
     key = re.search(r'const SB_KEY\s*=\s*"([^"]+)"', src).group(1)
     req = urllib.request.Request(url + "/rest/v1/posts?select=*&published=eq.true&order=date.desc", headers={"apikey": key, "Authorization": "Bearer " + key})
-    return json.load(urllib.request.urlopen(req, timeout=30))
+    return json.load(urllib.request.urlopen(req, timeout=30)), url + "/storage/v1/object/public/media/"
+
+
+def small_copies(posts, store):
+    """Saves a 1600 px WebP of every photo the entries use, so pages don't pull the multi-megabyte originals."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("  note: Pillow isn't installed, so no small photo copies were made (pip install pillow).")
+        return
+    urls = []
+    for p in posts:
+        urls += [p.get("cover_url")] + [b[1] for b in blocks(p.get("body")) if b[0] == "img"]
+    os.makedirs(os.path.join(HERE, "media"), exist_ok=True)
+    for u in dict.fromkeys(x for x in urls if x):
+        if not u.startswith(store) or not re.search(r"\.(png|jpe?g|webp)$", u, re.I):
+            continue
+        name = re.sub(r"[^a-z0-9.-]", "-", u[len(store):].lower()).rsplit(".", 1)[0] + ".webp"
+        path = os.path.join(HERE, "media", name)
+        try:
+            if not os.path.exists(path):
+                im = Image.open(io.BytesIO(urllib.request.urlopen(u, timeout=60).read())).convert("RGB")
+                im.thumbnail((1600, 1600))
+                im.save(path, "WEBP", quality=80, method=6)
+            LITE[u] = "media/" + name
+        except Exception as e:
+            print("  note: couldn't make a small copy of", u, "-", e)
+    write("media-map.js", "// Written by build-search-pages.py. Uploaded photo -> its small copy on this site.\nwindow.MEDIA_LITE = "
+          + json.dumps(LITE, indent=1) + ";\n")
 
 
 def safe_url(u):
@@ -91,6 +126,7 @@ def page(title, desc, canonical, body, extra_head="", og_image=SITE + "/art/og.j
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{CSP}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
@@ -131,6 +167,10 @@ def page(title, desc, canonical, body, extra_head="", og_image=SITE + "/art/og.j
 """
 
 
+def shown(u):
+    return "../" + LITE[u] if u in LITE else u
+
+
 def entry_page(post, older):
     slug, parts = post["slug"], blocks(post.get("body"))
     url = f"{SITE}/journal/{slug}.html"
@@ -158,14 +198,14 @@ def entry_page(post, older):
         elif b[0] == "quote":
             text.append("<blockquote>" + esc(b[1]) + "</blockquote>")
         else:
-            text.append(f'<figure><img src="{esc(b[1])}" alt="{esc(b[2])}" loading="lazy">' + (f"<figcaption>{esc(b[2])}</figcaption>" if b[2] else "") + "</figure>")
+            text.append(f'<figure><img src="{esc(shown(b[1]))}" alt="{esc(b[2])}" loading="lazy">' + (f"<figcaption>{esc(b[2])}</figcaption>" if b[2] else "") + "</figure>")
     nxt = f'<a class="btn line" href="{esc(older["slug"])}.html">Next: {esc(older["title"])}</a>' if older else ""
     body = f"""<main><article class="entry">
   <p class="mono"><a href="./">The journal</a> / {esc(label)}</p>
   <h1>{esc(post["title"])}</h1>
   <p class="lede">{esc(post.get("blurb"))}</p>
   <p class="mono">By <a href="../#about">{AUTHOR}</a> · <time datetime="{str(post["date"])[:10]}">{nice(post["date"])}</time> · {post.get("mins") or 1} min read</p>
-  {f'<figure style="margin-top:28px"><img src="{esc(cover)}" alt="" width="1200" height="675"></figure>' if cover else ""}
+  {f'<figure style="margin-top:28px"><img src="{esc(shown(cover))}" alt="" width="1200" height="675"></figure>' if cover else ""}
   <div class="text">
 {chr(10).join(text)}
   </div>
@@ -175,9 +215,10 @@ def entry_page(post, older):
 
 
 def main():
-    posts = fetch_posts()
+    posts, store = fetch_posts()
     if not posts:
         sys.exit("No published entries came back, so nothing was changed.")
+    small_copies(posts, store)
     today = datetime.now(timezone.utc).date().isoformat()
     descs = {}
     for i, p in enumerate(posts):
@@ -198,7 +239,7 @@ def main():
     newest = str(posts[0]["date"])[:10]
     urls = [(SITE + "/", newest, "1.0"), (SITE + "/journal/", newest, "0.9")]
     urls += [(f"{SITE}/journal/{p['slug']}.html", str(p.get("updated_at") or p["date"])[:10], "0.8") for p in posts]
-    urls += [(SITE + "/ukmla-mnemonics.html", today, "0.8"), (SITE + "/anki.html", today, "0.8"), (SITE + "/atlas.html", today, "0.8"), (SITE + "/student-bleep.html", today, "0.7")]
+    urls += [(SITE + "/ukmla-mnemonics.html", today, "0.8"), (SITE + "/anki.html", today, "0.8"), (SITE + "/atlas.html", today, "0.8")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in urls) + "</urlset>\n")
 
@@ -240,7 +281,6 @@ Facts worth getting right:
 
 - [UKMLA Mnemonics booklets]({SITE}/ukmla-mnemonics.html): what is in each of the 13 booklets, prices and how to buy
 - [Study Hub for Anki]({SITE}/anki.html): what the add-on does, requirements, price and where the money goes
-- [Student Bleep]({SITE}/student-bleep.html): a free learning companion with clinical scores, trainers, memory aids and drills
 - [The Foundations of Pathophysiology]({SITE}/atlas.html): a free pathophysiology atlas in private pilot, covering conditions on the UKMLA content map
 
 ## About
@@ -249,7 +289,7 @@ Facts worth getting right:
 - [Every journal entry]({SITE}/journal/): the full list, newest first
 - [RSS feed]({SITE}/feed.xml)
 """)
-    print(f"Wrote {len(posts)} journal pages, journal/index.html, sitemap.xml, feed.xml and llms.txt.")
+    print(f"Wrote {len(posts)} journal pages, journal/index.html, sitemap.xml, feed.xml, llms.txt and {len(LITE)} small photo copies.")
 
 
 if __name__ == "__main__":
