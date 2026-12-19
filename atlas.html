@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Foundations of Pathophysiology: know the what, master the why | Shumiile J. Chishty</title>
+<meta name="description" content="The Foundations of Pathophysiology is a free atlas being built by final-year medical student Shumiile J. Chishty. It explains every condition on the UKMLA content map, from the cell to the bedside.">
+<link rel="canonical" href="https://shumiile.com/atlas.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Shumiile J. Chishty">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23E9B872'%3ESC%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="Shumiile J. Chishty">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://shumiile.com/atlas.html">
+<meta property="og:title" content="The Foundations of Pathophysiology: know the what, master the why">
+<meta property="og:description" content="A free atlas that explains every condition on the UKMLA content map, from the cell to the bedside.">
+<meta property="og:image" content="https://shumiile.com/atlas/home.webp">
+<meta property="og:image:alt" content="The home page of The Foundations of Pathophysiology">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When can I use it?", "acceptedAnswer": {"@type": "Answer", "text": "When the first chapters have been reviewed by a qualified clinician. Join the email list on this page and you will hear first."}}, {"@type": "Question", "name": "Is it for the UKMLA?", "acceptedAnswer": {"@type": "Answer", "text": "It covers every condition and presentation on the GMC's MLA content map, so it fits UKMLA revision. It teaches mechanisms rather than exam shortcuts, so it should still make sense after the exam."}}, {"@type": "Question", "name": "Will it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The atlas will be free to read. You can make an account to save your progress and your patient log, but you never need one to read a chapter."}}, {"@type": "Question", "name": "How is it different from a question bank?", "acceptedAnswer": {"@type": "Answer", "text": "A question bank checks what you know. The atlas teaches why it is true, with drawings you can step through, a short case to try before you read, and practice questions at the end of each page."}}, {"@type": "Question", "name": "Who checks the medicine?", "acceptedAnswer": {"@type": "Answer", "text": "Every statement is stored as a separate claim linked to its source, with the date it was checked. UK recommendations are checked against NICE guidance. Before any chapter opens to the public, a qualified clinician will review it."}}, {"@type": "Question", "name": "Do I need to be a medical student?", "acceptedAnswer": {"@type": "Answer", "text": "No. Beginner level starts with everyday words, so a curious reader or a student in another health profession can follow along."}}]}</script>
+<style>
+/* The atlas page, in the same dark cinematic system as the home page (landing-page-design skill:
+   Manrope only, Tailwind type steps, flat dark backgrounds, gradient only on hero headings). */
+:root{color-scheme:dark;--bg:#000;--s1:#131209;--s2:#181818;--s3:#1F1F1F;--s4:#272727;--text:#fff;--soft:#A3A3A3;--dim:#8C8C8C;--line:rgba(255,255,255,.12);--light:#E9B872;--light-hi:#F2CB8F;--font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%} a{color:inherit;text-underline-offset:3px} button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px;border-radius:8px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section.wrap{padding:128px 24px 0}
+@media (max-width:720px){section.wrap{padding-top:80px}}
+.skip{position:absolute;left:16px;top:-64px;z-index:50;background:#fff;color:#000;padding:8px 12px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:16px}
+
+.nav{position:sticky;top:12px;z-index:20;padding:0 12px;pointer-events:none}
+.nav .wrap{pointer-events:auto;display:flex;align-items:center;gap:16px;max-width:1152px;min-height:64px;padding:8px 8px 8px 16px;border-radius:24px;background:rgba(19,18,9,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;margin-right:auto;font-weight:700}
+.brand .mono{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--s4);color:var(--light);font-size:14px}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;font-weight:500;font-size:14px;line-height:20px;padding:8px 12px;border-radius:12px;color:#D6D6D6;transition:background-color .3s var(--ease)}
+.links a:hover{background:var(--s4);color:#fff}
+.links a[aria-current="page"]{background:#fff;color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:16px;background:#fff;color:#000;font-weight:600;font-size:16px;line-height:24px;padding:12px 24px;text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),background-color .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);background:#E6E6E6} .btn:active{transform:scale(.98)}
+.btn.pop{background:var(--light)} .btn.pop:hover{background:var(--light-hi)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)} .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.sm{padding:8px 12px;font-size:14px;line-height:20px;border-radius:12px}
+.menu-btn{display:none;border:0;background:var(--s4);width:44px;height:44px;border-radius:16px;position:relative}
+.menu-btn span{position:absolute;left:12px;right:12px;height:2px;background:#fff;border-radius:2px;transition:transform .5s var(--ease)}
+.menu-btn span:nth-child(1){top:16px}.menu-btn span:nth-child(2){top:26px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:1000px){
+  .menu-btn{display:block;order:3} .nav .btn.sm{order:2}
+  .links{display:none;position:fixed;inset:0;z-index:-1;flex-direction:column;gap:4px;padding:144px 24px 32px;background:#000;overflow:auto}
+  .nav.open .links{display:flex} .nav.open .wrap{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--s1)}
+  .links a{font-size:30px;line-height:36px;font-weight:600;padding:12px 16px;border-radius:16px;color:#fff}
+  .nav.open .links a{animation:linkIn .5s var(--ease) both;animation-delay:calc(var(--n,0) * 60ms)}
+}
+@keyframes linkIn{from{opacity:0;transform:translateY(24px)}}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{transform:none;transition:opacity .3s}}
+.kicker{font-size:14px;line-height:20px;font-weight:600;color:var(--light)}
+.h2{font-size:48px;line-height:48px;margin-top:12px}
+.lead{font-size:18px;line-height:30px;color:#C9C9C9;max-width:60ch;margin-top:24px}
+@media (max-width:720px){.h2{font-size:36px;line-height:40px}}
+
+/* opening: the title over the real home page of the atlas */
+.open{position:relative;margin-top:-88px;padding:200px 0 0;overflow:hidden}
+.open .copy{position:relative;z-index:1;text-align:center;display:grid;justify-items:center;gap:24px}
+.open h1{font-size:96px;line-height:96px;font-weight:700;letter-spacing:-.04em;max-width:15ch;background:linear-gradient(90deg,#FFFFFF 0%,#9B9B9B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:8px}
+.open .sub{font-size:20px;line-height:32px;color:#D6D6D6;max-width:48ch;font-weight:500}
+.open .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.open .proof{font-size:14px;line-height:20px;color:var(--soft);max-width:60ch}
+.open .proof b{color:#fff;font-weight:600}
+.screen{position:relative;margin:64px auto 0;max-width:1152px;border-radius:24px 24px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.screen img{display:block;width:100%;height:auto}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 0%,rgba(0,0,0,0) 40%);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.open .copy>*{animation:rise 1.2s var(--ease) both}.open .copy>*:nth-child(2){animation-delay:.15s}.open .copy>*:nth-child(3){animation-delay:.3s}.open .copy>*:nth-child(4){animation-delay:.45s}.open .copy>*:nth-child(5){animation-delay:.6s}.screen{animation:rise 1.4s .5s var(--ease) both}}
+@media (max-width:1000px){.open h1{font-size:72px;line-height:72px}}
+@media (max-width:640px){.open{padding-top:152px}.open h1{font-size:48px;line-height:48px}.open .sub{font-size:18px;line-height:28px}.screen{margin:40px 12px 0}}
+
+.tagline{padding:160px 24px 32px;max-width:960px;margin:0 auto}
+.tagline p{font-size:48px;line-height:56px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.tagline .ch{opacity:.2;transition:opacity .6s var(--ease)} .tagline .ch.lit{opacity:1}
+@media (max-width:720px){.tagline{padding:96px 24px 16px}.tagline p{font-size:30px;line-height:36px}}
+@media (prefers-reduced-motion:reduce){.tagline .ch{opacity:1}}
+
+.why{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+.quote{margin:0;border-left:2px solid var(--light);padding:8px 0 8px 32px;display:grid;gap:24px}
+.quote p{font-size:30px;line-height:40px;font-weight:600;letter-spacing:-.02em}
+.quote figcaption{font-size:14px;line-height:20px;color:var(--soft);font-weight:500}
+@media (max-width:900px){.why{grid-template-columns:1fr;gap:40px}.quote p{font-size:24px;line-height:32px}}
+
+/* the tour: real screens, one wide and two beside it */
+.tour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+.tour figure{margin:0;background:var(--s2);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;align-content:start}
+.tour figure.wide{grid-column:1/-1}
+.tour img{display:block;width:100%;height:auto}
+.tour figcaption{padding:20px 24px 24px;color:var(--soft)}
+.tour figcaption b{display:block;color:#fff;font-size:18px;line-height:28px;font-weight:600;margin-bottom:4px}
+@media (max-width:760px){.tour{grid-template-columns:1fr}}
+.fine{font-size:12px;line-height:16px;color:var(--dim);margin-top:16px}
+
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.levels div{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;gap:8px;align-content:start}
+.levels .tag{font-size:14px;line-height:20px;color:var(--light);font-weight:600}
+.levels b{font-size:24px;line-height:32px;font-weight:600}
+.levels p{color:var(--soft)}
+@media (max-width:900px){.levels{grid-template-columns:1fr}}
+
+.progress{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--line)}
+.progress li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.progress b{font-size:20px;line-height:28px;font-weight:600}
+.progress .d{display:block;color:var(--soft);margin-top:4px}
+.state{font-size:14px;line-height:20px;font-weight:600;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.state.done{background:#fff;color:#000} .state.going{background:var(--light);color:#000} .state.next{background:var(--s4);color:#D6D6D6}
+@media (max-width:560px){.progress li{grid-template-columns:1fr;gap:12px}.state{justify-self:start}}
+
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.help a{background:var(--s2);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;gap:12px;align-content:start;text-decoration:none;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+.help a:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.help b{font-size:24px;line-height:32px;font-weight:600}
+.help p{color:var(--soft)}
+.help .go{font-size:14px;line-height:20px;font-weight:600;color:var(--light);margin-top:8px}
+@media (max-width:900px){.help{grid-template-columns:1fr}}
+.note{margin-top:24px;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;gap:16px;color:#C9C9C9}
+.note svg{flex:none;width:24px;height:24px;color:var(--light);margin-top:2px}
+
+.faq{margin-top:48px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font-size:20px;line-height:28px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{padding:0 0 24px;color:var(--soft);max-width:64ch;font-size:16px;line-height:26px}
+
+.join{margin-top:128px;background:var(--s1);border:1px solid var(--line);border-radius:32px;padding:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.join h2{font-size:48px;line-height:48px}
+.join p{color:var(--soft);font-size:18px;line-height:28px;margin-top:16px}
+.join form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.join label{grid-column:1/-1;font-weight:600;font-size:14px;line-height:20px}
+.join input{font:inherit;font-size:16px;border:1px solid #4A4A4A;border-radius:12px;padding:12px 16px;background:var(--s2);color:#fff;width:100%}
+.join input::placeholder{color:var(--dim)}
+.join input:focus{outline:3px solid rgba(233,184,114,.25);outline-offset:0;border-color:var(--light)}
+.join input[aria-invalid="true"]{border-color:#FF6B6B}
+.join .msg{grid-column:1/-1;min-height:24px;font-weight:500;color:#fff;margin:0}
+.join .small{grid-column:1/-1;font-size:12px;line-height:16px;color:var(--dim);margin:0}
+@media (max-width:900px){.join{grid-template-columns:1fr;padding:40px 24px;gap:32px}.join h2{font-size:36px;line-height:40px}}
+@media (max-width:480px){.join form{grid-template-columns:1fr}}
+
+footer{margin-top:128px;border-top:1px solid var(--line);background:var(--s1)}
+.foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--soft);font-weight:500;padding-top:24px;padding-bottom:24px}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap} .foot a{color:#fff}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="./"><span class="mono" aria-hidden="true">SC</span>Shumiile J. Chishty</a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="./" style="--n:0">Home</a>
+    <a href="./#shop" style="--n:1">Booklets</a>
+    <a href="anki.html" style="--n:2">Study Hub</a>
+    <a href="atlas.html" aria-current="page" style="--n:3">The atlas</a>
+    <a href="./#blog" style="--n:4">Episodes</a>
+    <a href="./#about" style="--n:5">About</a>
+    <a href="./#contact" style="--n:6">Contact</a>
+  </nav>
+  <a class="btn pop sm" href="#join">Join the list</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="Open the menu"><span></span><span></span></button>
+</div></header>
+
+<main id="main">
+  <section class="open" aria-labelledby="heroT">
+    <div class="wrap copy">
+      <p class="kicker">A free atlas I'm building for medical students</p>
+      <h1 id="heroT">The Foundations of Pathophysiology</h1>
+      <p class="sub">Every condition on the UKMLA content map, explained from the cell to the bedside. Pick a body system, then a condition, and follow what goes wrong one step at a time.</p>
+      <div class="actions"><a class="btn pop" href="#join">Hear when it opens</a><a class="btn ghost" href="#tour">Take the tour</a></div>
+      <p class="proof"><b>In private pilot.</b> No chapter opens to the public until a clinician has reviewed it.</p>
+    </div>
+    <figure class="screen" style="margin-bottom:0"><img src="atlas/home.webp" alt="The home page of The Foundations of Pathophysiology: know the what, master the why" width="1600" height="1000"></figure>
+  </section>
+
+  <section class="tagline" aria-label="The idea in one line">
+    <p id="tagline">Know the what. Master the why.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="whyT">
+    <div class="why">
+      <div class="reveal">
+        <p class="kicker">Why I'm building it</p>
+        <h2 class="h2" id="whyT">Bringing the textbook back to medical school</h2>
+        <p class="lead">Question banks and memory aids help you pass. I make memory aids myself. But they rarely explain why a creatinine rises, or why a person with heart failure keeps holding on to fluid. That is what a good textbook was for.</p>
+        <p class="lead">The Foundations of Pathophysiology is my attempt to bring the textbook back into medical education, rebuilt for a screen you can pause, step through and question. Guidelines come first; the pathophysiology explains them.</p>
+      </div>
+      <figure class="quote reveal">
+        <p>I've spent seven and a half years at medical school, often with few lectures and little guidance. I want the next student to have the book I needed.</p>
+        <figcaption>Shumiile J. Chishty, founding editor</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="tour" aria-labelledby="tourT">
+    <p class="kicker reveal">From the pilot</p>
+    <h2 class="h2 reveal" id="tourT">What it looks like so far</h2>
+    <div class="tour">
+      <figure class="wide reveal"><img src="atlas/overview.webp" alt="The study page for acute pancreatitis at Student level, opening with a short case to try first beside a picture of the patient" width="1600" height="1000" loading="lazy"><figcaption><b>Every page opens with a patient</b>Read a short case and commit to an answer before the explanation starts. Switch between Beginner, Student and Advanced without losing your place.</figcaption></figure>
+      <figure class="reveal"><img src="atlas/systems.webp" alt="Choose a system: a grid of every body system on the content map" width="1600" height="1000" loading="lazy"><figcaption><b>Start from a body system</b>Every system on the MLA content map, then every condition and presentation inside it.</figcaption></figure>
+      <figure class="reveal"><img src="atlas/stages.webp" alt="Acute pancreatitis stage by stage, drawn at organ, cell and body scale" width="1600" height="1000" loading="lazy"><figcaption><b>One change at a time</b>A single drawing at organ, cell and body scale. Each stage adds only what changes.</figcaption></figure>
+      <figure class="wide reveal"><img src="atlas/mech.webp" alt="The mechanism tab for acute pancreatitis, a causal map built one link at a time" width="1600" height="1000" loading="lazy"><figcaption><b>A mechanism you build link by link</b>Each arrow says what it does: causes, compensates, inhibits. Every statement carries its source and the date it was checked.</figcaption></figure>
+    </div>
+    <p class="fine reveal">Screens from the private pilot. The content shown is an unreviewed draft and not for clinical use.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="lvlT">
+    <p class="kicker reveal">Three levels, one page</p>
+    <h2 class="h2 reveal" id="lvlT">Start anywhere, switch at any time</h2>
+    <div class="levels reveal">
+      <div><span class="tag">Beginner</span><b>Everyday words first</b><p>The idea comes before the medical name, and analogies come with a note on where they stop working.</p></div>
+      <div><span class="tag">Student</span><b>Built around the exam</b><p>Anatomy, physiology, pathology and pharmacology joined up, with the common traps pointed out.</p></div>
+      <div><span class="tag">Advanced</span><b>Where the model breaks</b><p>Assumptions and limits, competing mechanisms, and links straight to the evidence.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="progT">
+    <p class="kicker reveal">Where it is up to</p>
+    <h2 class="h2 reveal" id="progT">Built in the open, checked before it opens</h2>
+    <ul class="progress reveal">
+      <li><span><b>Every system drafted</b><span class="d">First drafts for all 429 conditions and 219 presentations on the MLA content map.</span></span><span class="state done">Drafted</span></li>
+      <li><span><b>Gastroenterology</b><span class="d">Every gut, liver and pancreas condition, with mechanism maps and stage drawings.</span></span><span class="state done">Pilot built</span></li>
+      <li><span><b>Guideline checks</b><span class="d">UK recommendations checked one by one against NICE and NICE CKS, with the date each was read.</span></span><span class="state going">Under way</span></li>
+      <li><span><b>Clinical review</b><span class="d">A qualified clinician reads every chapter before the public sees it.</span></span><span class="state next">Next</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="helpT">
+    <p class="kicker reveal">Help it grow</p>
+    <h2 class="h2 reveal" id="helpT">Medical education is changing. Help shape it.</h2>
+    <div class="help reveal">
+      <a href="#join"><b>Students</b><p>Be first to try new chapters, and tell me where you got lost. That is where the next explanation goes.</p><span class="go">Join the list</span></a>
+      <a href="./#contact"><b>Doctors and teachers</b><p>Review a chapter in your specialty, or point out a simplification that would mislead a student.</p><span class="go">Get in touch</span></a>
+      <a href="./#contact"><b>Medical schools and societies</b><p>Talk to me about piloting the atlas with a year group or a teaching programme.</p><span class="go">Get in touch</span></a>
+    </div>
+    <div class="note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <p>The atlas is for learning, not for patient care. It has not been clinically validated, and every chapter will be reviewed by a qualified clinician before public release. It is not affiliated with the GMC, NICE or any university.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="faqT">
+    <p class="kicker reveal">Questions</p>
+    <h2 class="h2 reveal" id="faqT">Before you ask</h2>
+    <div class="faq reveal">
+      <details><summary>When can I use it?</summary><p>When the first chapters have been reviewed by a qualified clinician. Join the email list on this page and you will hear first.</p></details>
+      <details><summary>Is it for the UKMLA?</summary><p>It covers every condition and presentation on the GMC&#x27;s MLA content map, so it fits UKMLA revision. It teaches mechanisms rather than exam shortcuts, so it should still make sense after the exam.</p></details>
+      <details><summary>Will it cost anything?</summary><p>No. The atlas will be free to read. You can make an account to save your progress and your patient log, but you never need one to read a chapter.</p></details>
+      <details><summary>How is it different from a question bank?</summary><p>A question bank checks what you know. The atlas teaches why it is true, with drawings you can step through, a short case to try before you read, and practice questions at the end of each page.</p></details>
+      <details><summary>Who checks the medicine?</summary><p>Every statement is stored as a separate claim linked to its source, with the date it was checked. UK recommendations are checked against NICE guidance. Before any chapter opens to the public, a qualified clinician will review it.</p></details>
+      <details><summary>Do I need to be a medical student?</summary><p>No. Beginner level starts with everyday words, so a curious reader or a student in another health profession can follow along.</p></details>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="join reveal" id="join" aria-labelledby="joinT">
+      <div>
+        <h2 id="joinT">Hear when the first chapters open</h2>
+        <p>Leave your email and the Medic Hero weekly email will tell you when each chapter goes live. One email a week, free.</p>
+      </div>
+      <form id="joinForm" novalidate>
+        <label for="joinEmail">Your email</label>
+        <input id="joinEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn" type="submit">Join the list</button>
+        <p class="msg" id="joinMsg" role="status"></p>
+        <p class="small">You can unsubscribe from any email. Your address is used only for Medic Hero emails.</p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap foot"><span>The Foundations of Pathophysiology, by Shumiile J. Chishty</span><nav aria-label="Footer"><a href="./">Home</a><a href="./#shop">Booklets</a><a href="anki.html">Study Hub</a><a href="./#contact">Contact</a></nav></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="track.js"></script>
+<script>
+document.body.classList.remove("no-js");
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// Sections rise into place once, as they enter the screen.
+const els = [...document.querySelectorAll(".reveal")];
+if(calm || !("IntersectionObserver" in window)) els.forEach(el => el.classList.add("in"));
+else { const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -10% 0px"}); els.forEach(el => io.observe(el)); }
+
+// Tagline: each word lights up in reading order as it crosses a line 70% down the screen.
+const tag = document.getElementById("tagline");
+tag.innerHTML = tag.textContent.split(/\s+/).map(w => `<span class="ch">${w.replace(/[&<>]/g, "")}</span>`).join(" ");
+if(!calm){
+  const words = [...tag.querySelectorAll(".ch")];
+  let wait = false;
+  const tick = () => { wait = false; const line = innerHeight * .7, r = tag.getBoundingClientRect();
+    const at = Math.max(0, Math.min(1, (line - r.top) / (r.height + innerHeight * .2))) * words.length;
+    words.forEach((w, i) => w.classList.toggle("lit", at - i >= .5)); };
+  addEventListener("scroll", () => { if(!wait){ wait = true; requestAnimationFrame(tick); } }, {passive:true});
+  tick();
+}
+
+// Phone menu.
+const nav = document.getElementById("nav"), btn = document.getElementById("menuBtn");
+const setMenu = open => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close the menu" : "Open the menu"); document.body.style.overflow = open ? "hidden" : ""; };
+btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+document.getElementById("links").addEventListener("click", e => { if(e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", e => { if(e.key === "Escape" && nav.classList.contains("open")){ setMenu(false); btn.focus(); } });
+
+// Sign up: the same list as the weekly email.
+let sb = null; try { sb = window.supabase.createClient("https://eilldlbssclhcooapxmt.supabase.co", "sb_publishable_tViO-C9zdgKKgljn9vRkQg_TR3ZVqLQ"); } catch(e) {}
+document.getElementById("joinForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const input = document.getElementById("joinEmail"), out = document.getElementById("joinMsg"), email = input.value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ input.setAttribute("aria-invalid", "true"); out.textContent = email ? "That email looks incomplete. Check it and try again." : "Enter your email to join the list."; input.focus(); return; }
+  input.removeAttribute("aria-invalid");
+  if(!sb){ out.textContent = "Sign ups aren't working right now. Try again later."; return; }
+  out.textContent = "Adding you...";
+  sb.from("subscribers").insert({email}).then(({error}) => {
+    out.textContent = !error ? "You're on the list. The next email will reach " + email + "." : error.code === "23505" ? "You're already on the list." : "That didn't save. Check the email and try again.";
+    if(!error) e.target.reset();
+  });
+});
+if(window.mhTrack) mhTrack.view("atlas");
+</script>
+</body>
+</html>
