@@ -1,3 +1,4 @@
+# shumiile.com: everything public may be crawled, by search engines and AI assistants alike.
 User-agent: *
 Allow: /
 

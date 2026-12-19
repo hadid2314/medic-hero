@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Medic Hero: the journal</title>
+  <link>https://shumiile.com/</link>
+  <atom:link href="https://shumiile.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>What medical school is really like, written weekly by Shumiile J. Chishty.</description>
+  <language>en-gb</language>
+  <item>
+    <title>&quot;If it isn&#x27;t written, it didn&#x27;t happen&quot; the lesson I learned</title>
+    <link>https://shumiile.com/journal/if-it-isn-t-written-it-didn-t-happen-the-lesson-i--t2kf.html</link>
+    <guid isPermaLink="true">https://shumiile.com/journal/if-it-isn-t-written-it-didn-t-happen-the-lesson-i--t2kf.html</guid>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Write it down. Please, write it down. I have spent roughly 7 years at university, which to a lot of you may seem like a lot (no, it really is, this is a…</description>
+  </item>
+  <item>
+    <title>What I have seen as a student doctor on placement?</title>
+    <link>https://shumiile.com/journal/what-i-have-seen-as-a-student-doctor-on-placement-y2rk.html</link>
+    <guid isPermaLink="true">https://shumiile.com/journal/what-i-have-seen-as-a-student-doctor-on-placement-y2rk.html</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>4 patients, 4 lessons Four patients, four lessons I&#x27;m a final-year medical student on placement in the middle of a field, and honestly, some days I feel…</description>
+  </item>
+  <item>
+    <title>I rebuilt Anki. It&#x27;s £5, and all of it goes to charity</title>
+    <link>https://shumiile.com/journal/i-rebuilt-anki-it-s-5-and-all-of-it-goes-to-charit-4awc.html</link>
+    <guid isPermaLink="true">https://shumiile.com/journal/i-rebuilt-anki-it-s-5-and-all-of-it-goes-to-charit-4awc.html</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Study Hub: the Anki add-on that makes revision feel less like staring at a grey table. Anki works. I&#x27;ve used it for years. But be honest: it&#x27;s a grey…</description>
+  </item>
+  <item>
+    <title>Uh, I am in my final year and I am stressed out</title>
+    <link>https://shumiile.com/journal/uh-i-am-in-my-final-year-and-i-am-stressed-out-j1r4.html</link>
+    <guid isPermaLink="true">https://shumiile.com/journal/uh-i-am-in-my-final-year-and-i-am-stressed-out-j1r4.html</guid>
+    <pubDate>Thu, 12 Nov 2026 09:00:00 +0000</pubDate>
+    <description>Being in Med School for 7 years really does challenge you in a 4 dimensional way I have been at my medical school longer than I should have been. There…</description>
+  </item>
+</channel>
+</rss>

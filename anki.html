@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://shumiile.com/anki.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Shumiile J. Chishty">
-<meta name="theme-color" content="#2B3BFF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B3BFF'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23FFB800' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#030506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030506'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23cc7440' stroke-width='5'/%3E%3Cpath d='M32 20v24M20 32h24' stroke='%23e3a91f' stroke-width='8'/%3E%3C/svg%3E">
 <meta property="og:site_name" content="Medic Hero">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="product">
@@ -27,89 +27,19 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Study Hub for Anki","applicationCategory":"EducationalApplication","operatingSystem":"Windows, macOS, Linux (Anki desktop)","url":"https://shumiile.com/anki.html","image":"https://shumiile.com/anki/home.png","description":"An Anki add-on that makes revision feel like a game: dashboard, syllabus checklist, boss questions, topic memes and an Ask Anki tutor. £5, all proceeds to charity.","author":{"@type":"Person","name":"Shumiile J. Chishty","url":"https://shumiile.com/"},"offers":{"@type":"Offer","price":"5.00","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://payhip.com/b/plTer"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <script>
 /* The two things to fill in. Leave BUY empty and the buttons say "On sale soon". */
 const BUY = "https://payhip.com/b/plTer";      // your Payhip product link, e.g. https://payhip.com/b/XXXXX
 const CHARITY = "UK air ambulance charities and humanitarian aid charities";  // the charity's name, e.g. "Médecins Sans Frontières UK"
 </script>
-<style>
-:root{color-scheme:light;--paper:#FFFFFF;--wash:#F1F3FA;--ink:#0F0E24;--ink-soft:#55546B;--line:#DDE0EC;--marquee:#FFB800;--cobalt:#2B3BFF;
-  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--read:"Newsreader",Georgia,"Times New Roman",serif;--r-screen:22px;--r-poster:14px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:var(--display);font-stretch:80%;font-weight:800;line-height:.98;letter-spacing:-.02em;margin:0;text-wrap:balance}
-p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;padding-top:8px;padding-bottom:8px}
-.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1;margin-right:auto}
-.brand strong{font-size:26px;font-weight:800;font-stretch:78%;letter-spacing:-.03em}
-.brand span{font-family:var(--read);font-style:italic;font-size:14px;color:var(--ink-soft);margin-top:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;padding:13px 22px;text-decoration:none;white-space:nowrap;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.pop{background:var(--marquee);color:var(--ink)}
-.btn.big{font-size:19px;padding:17px 30px}
-.btn.off{background:rgba(255,255,255,.25);color:inherit;pointer-events:none}
-.nav .btn.off{background:var(--wash);color:var(--ink-soft)}
-.screen{background:var(--cobalt);color:#fff;border-radius:var(--r-screen);overflow:hidden;margin-top:24px}
-.bar{background:var(--ink);display:flex;justify-content:space-between;gap:16px;padding:12px 24px;font-size:14px;font-weight:600}
-.bar em{font-family:var(--read);font-weight:400}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:44px 40px}
-.hero h1{font-size:clamp(44px,6.4vw,84px)}
-.hero h1 span{color:var(--marquee)}
-.lede{font-family:var(--read);font-size:22px;line-height:1.35;margin:18px 0 26px;max-width:30em}
-.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.price{font-size:44px;font-weight:800;font-stretch:80%}
-.give{margin-top:18px;font-size:14px;opacity:.92}
-.give b{color:var(--marquee)}
-.shot{border-radius:var(--r-poster);box-shadow:0 24px 60px rgba(8,10,60,.45);border:1px solid rgba(255,255,255,.25)}
-section{padding:64px 0 0}
-h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:10px}
-.sub{font-family:var(--read);font-size:19px;color:var(--ink-soft);max-width:38em}
-.rows{display:grid;gap:56px;margin-top:40px}
-.row{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
-.row:nth-child(even) .pic{order:2}
-.row .pic img{border-radius:var(--r-poster);border:1px solid var(--line);box-shadow:0 14px 40px rgba(15,14,36,.12)}
-.tag{display:inline-block;background:var(--wash);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
-.row h3{font-size:32px;margin-bottom:10px}
-.row p{font-family:var(--read);font-size:19px;color:var(--ink-soft)}
-.row ul{margin:12px 0 0;padding-left:20px;font-family:var(--read);font-size:19px;color:var(--ink-soft)}
-.row li{margin-bottom:5px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.card{background:var(--wash);border-radius:var(--r-poster);padding:22px}
-.card h3{font-size:22px;margin-bottom:8px}
-.card p{font-family:var(--read);font-size:17px;color:var(--ink-soft)}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.steps div{border:2px solid var(--ink);border-radius:var(--r-poster);padding:22px}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--marquee);font-weight:800;margin-bottom:12px}
-.steps p{font-family:var(--read);font-size:19px}
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{font-weight:700;font-size:19px;cursor:pointer}
-details p{font-family:var(--read);font-size:19px;color:var(--ink-soft);margin-top:8px;max-width:44em}
-.close{background:var(--ink);color:#fff;border-radius:var(--r-screen);padding:44px 40px;margin-top:64px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.close h2{margin:0}
-footer{padding:36px 0 56px;font-size:14px;color:var(--ink-soft)}
-footer p{max-width:60em;margin-bottom:8px}
-@media (max-width:860px){
-  .hero,.row{grid-template-columns:1fr;padding-left:22px;padding-right:22px}
-  .row{padding:0}.row:nth-child(even) .pic{order:0}
-  .cards,.steps{grid-template-columns:1fr}
-  .brand strong{font-size:22px}.close{padding:30px 22px}
-}
-@media (max-width:480px){.nav .wrap{gap:10px}.nav .btn{padding:9px 14px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.nav a.plain{font-weight:700;text-decoration:none}
-@media (max-width:420px){.nav a.plain{display:none}}
-</style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <nav class="nav"><div class="wrap">
-  <a class="brand" href="index.html"><strong>Medic Hero</strong><span>by Shumiile J. Chishty</span></a>
+  <a class="brand" href="./"><strong>Medic Hero</strong><span>by Shumiile J. Chishty</span></a>
+  <a class="plain" href="./#blog">Journal</a>
+  <a class="plain" href="./#shop">Resources</a>
   <a class="plain" href="atlas.html">The atlas</a>
   <a class="btn pop" data-buy>Get it for £5</a>
 </div></nav>

@@ -13,7 +13,7 @@ window.SITE_DEFAULTS = {
     {genre: "medicine", title: "UKMLA revision", text: "Sample figure. Swap in your real progress.", now: "40", of: "100", unit: "percent"}
   ],
   aboutLede: "Final-year medical student, founder, writer and filmmaker. Born in Sheffield, based in Lincoln.",
-  aboutText: "I'm in my final year of medicine at the University of Nottingham's Lincoln Medical School, heading for a career in major trauma. I founded our Emergency Medicine Society and I coordinate a Community First Responder scheme in Lincoln with LIVES and East Midlands Ambulance Service.\n\nOutside the hospital I build things. Medic Hero is where I film and write. I also run a scrubs brand, a language-book company and a few other ideas that started as notes on my phone.\n\nI speak Urdu, I'm learning Levantine Arabic, I collect fragrances, and I'll try nearly anything once: magic, art, photography, a new country.",
+  aboutText: "I'm in my final year of medicine at the University of Nottingham's Lincoln Medical School, heading for a career in critical care. Anaesthetics, intensive care and major trauma are the parts of medicine I keep going back to.\n\nOutside the hospital I build things. Medic Hero is where I film and write. I also run a scrubs brand, a language-book company and a few other ideas that started as notes on my phone.\n\nI speak Urdu, I'm learning Levantine Arabic, I collect fragrances, and I'll try nearly anything once: magic, art, photography, a new country.",
   badges: ["Witty Scholar", "Ingenuity Impact winner", "Growth Champion of the Year"],
   ventures: [
     {name: "Axxon Scrubs", text: "UK medical apparel", url: "https://axxonscrubs.store"},
@@ -30,7 +30,7 @@ window.SITE_DEFAULTS = {
     {genre: "episode", title: "Day in the life", state: "Series", text: "Final-year medicine, start to finish.", url: ""}
   ],
   email: "officialmedichero@gmail.com",
-  subTitle: "A new episode every week.",
+  subTitle: "A new entry every week.",
   subText: "Medicine, travel, business, fragrance and whatever mad thing happened in between. One email when it drops.",
   socials: []
 };

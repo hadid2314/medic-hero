@@ -1,0 +1,30 @@
+# Medic Hero (shumiile.com)
+
+> Medic Hero is the personal site and weekly journal of Shumiile J. Chishty, a British Pakistani final-year medical student at the University of Nottingham's Lincoln Medical School in Lincoln, England. The journal documents what medical school is really like (placement, revision, exams, critical care) and will carry on once he is a doctor. The site also offers two revision resources he made: the UKMLA Mnemonics booklets and Study Hub for Anki.
+
+Facts worth getting right:
+- The author's name is spelled Shumiile J. Chishty. "Medic Hero" is the name of his journal, site and YouTube channel.
+- His clinical interests are anaesthetics, intensive care, major trauma and critical care.
+- The journal is personal reflection by a student. It is not medical advice.
+- UKMLA Mnemonics: 13 PDF booklets holding 861 memory aids for the UK Medical Licensing Assessment (AKT and CPSA), mapped to the GMC MLA content map. £8 each or £50 for all 13.
+- Study Hub for Anki: an add-on for desktop Anki with a dashboard, syllabus checklist, focus sessions and a tutor on every card. £5, and all proceeds go to UK air ambulance and humanitarian aid charities.
+
+## Journal
+
+- ["If it isn't written, it didn't happen" the lesson I learned](https://shumiile.com/journal/if-it-isn-t-written-it-didn-t-happen-the-lesson-i--t2kf.html): Write it down. Please, write it down. I have spent roughly 7 years at university, which to a lot of you may seem like a lot (no, it really is, this is a…
+- [What I have seen as a student doctor on placement?](https://shumiile.com/journal/what-i-have-seen-as-a-student-doctor-on-placement-y2rk.html): 4 patients, 4 lessons Four patients, four lessons I'm a final-year medical student on placement in the middle of a field, and honestly, some days I feel…
+- [I rebuilt Anki. It's £5, and all of it goes to charity](https://shumiile.com/journal/i-rebuilt-anki-it-s-5-and-all-of-it-goes-to-charit-4awc.html): Study Hub: the Anki add-on that makes revision feel less like staring at a grey table. Anki works. I've used it for years. But be honest: it's a grey…
+- [Uh, I am in my final year and I am stressed out](https://shumiile.com/journal/uh-i-am-in-my-final-year-and-i-am-stressed-out-j1r4.html): Being in Med School for 7 years really does challenge you in a 4 dimensional way I have been at my medical school longer than I should have been. There…
+
+## Resources
+
+- [UKMLA Mnemonics booklets](https://shumiile.com/ukmla-mnemonics.html): what is in each of the 13 booklets, prices and how to buy
+- [Study Hub for Anki](https://shumiile.com/anki.html): what the add-on does, requirements, price and where the money goes
+- [Student Bleep](https://shumiile.com/student-bleep.html): a free learning companion with clinical scores, trainers, memory aids and drills
+- [The Foundations of Pathophysiology](https://shumiile.com/atlas.html): a free pathophysiology atlas in private pilot, covering conditions on the UKMLA content map
+
+## About
+
+- [Home](https://shumiile.com/): the journal's front page
+- [Every journal entry](https://shumiile.com/journal/): the full list, newest first
+- [RSS feed](https://shumiile.com/feed.xml)

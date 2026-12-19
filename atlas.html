@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://shumiile.com/atlas.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Shumiile J. Chishty">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23E9B872'%3ESC%3C/text%3E%3C/svg%3E">
-<meta property="og:site_name" content="Shumiile J. Chishty">
+<meta name="theme-color" content="#030506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030506'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23cc7440' stroke-width='5'/%3E%3Cpath d='M32 20v24M20 32h24' stroke='%23e3a91f' stroke-width='8'/%3E%3C/svg%3E">
+<meta property="og:site_name" content="Medic Hero">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://shumiile.com/atlas.html">
 <meta property="og:title" content="The Foundations of Pathophysiology: know the what, master the why">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When can I use it?", "acceptedAnswer": {"@type": "Answer", "text": "When the first chapters have been reviewed by a qualified clinician. Join the email list on this page and you will hear first."}}, {"@type": "Question", "name": "Is it for the UKMLA?", "acceptedAnswer": {"@type": "Answer", "text": "It covers every condition and presentation on the GMC's MLA content map, so it fits UKMLA revision. It teaches mechanisms rather than exam shortcuts, so it should still make sense after the exam."}}, {"@type": "Question", "name": "Will it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The atlas will be free to read. You can make an account to save your progress and your patient log, but you never need one to read a chapter."}}, {"@type": "Question", "name": "How is it different from a question bank?", "acceptedAnswer": {"@type": "Answer", "text": "A question bank checks what you know. The atlas teaches why it is true, with drawings you can step through, a short case to try before you read, and practice questions at the end of each page."}}, {"@type": "Question", "name": "Who checks the medicine?", "acceptedAnswer": {"@type": "Answer", "text": "Every statement is stored as a separate claim linked to its source, with the date it was checked. UK recommendations are checked against NICE guidance. Before any chapter opens to the public, a qualified clinician will review it."}}, {"@type": "Question", "name": "Do I need to be a medical student?", "acceptedAnswer": {"@type": "Answer", "text": "No. Beginner level starts with everyday words, so a curious reader or a student in another health profession can follow along."}}]}</script>
 <style>
 /* The atlas page, in the same dark cinematic system as the home page (landing-page-design skill:
@@ -165,18 +165,33 @@ section.wrap{padding:128px 24px 0}
 footer{margin-top:128px;border-top:1px solid var(--line);background:var(--s1)}
 .foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--soft);font-weight:500;padding-top:24px;padding-bottom:24px}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap} .foot a{color:#fff}
+
+/* Medic Hero theme (the site standard): palette, type and square corners over the page's own layout. */
+:root{--bg:#030506;--s1:#071113;--s2:#0a181b;--s3:#0d2024;--s4:#12292e;--text:#efe6cf;--soft:#8fa9a8;--dim:#8fa9a8;--line:rgba(239,230,207,.14);--light:#e3a91f;--light-hi:#f0bd45}
+*,*::before,*::after{border-radius:0 !important}
+h1,h2,h3,#tagline{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+h1,h2,h3,#tagline{background:none !important;-webkit-text-fill-color:currentColor !important;color:var(--text)}
+.kicker,.links a,.btn{font-family:"IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.links a{font-size:12px}.kicker{color:var(--light)}
+.btn{font-size:13px;font-weight:500;background:var(--text);color:#030506}
+.btn.pop{background:var(--light);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn.ghost{color:var(--text);box-shadow:inset 0 0 0 1px rgba(239,230,207,.4)}
+.nav .wrap{background:rgba(3,5,6,.86)}
+.links a[aria-current="page"]{background:none;color:var(--light)}
+.brand{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.brand .mono{display:none}
 </style>
 </head>
 <body class="no-js">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="./"><span class="mono" aria-hidden="true">SC</span>Shumiile J. Chishty</a>
+  <a class="brand" href="./">Medic&nbsp;<span style="color:var(--light)">Hero</span></a>
   <nav class="links" id="links" aria-label="Main">
     <a href="./" style="--n:0">Home</a>
-    <a href="./#shop" style="--n:1">Booklets</a>
+    <a href="./#shop" style="--n:1">Resources</a>
     <a href="anki.html" style="--n:2">Study Hub</a>
     <a href="atlas.html" aria-current="page" style="--n:3">The atlas</a>
-    <a href="./#blog" style="--n:4">Episodes</a>
+    <a href="./#blog" style="--n:4">Journal</a>
     <a href="./#about" style="--n:5">About</a>
     <a href="./#contact" style="--n:6">Contact</a>
   </nav>
@@ -292,7 +307,7 @@ footer{margin-top:128px;border-top:1px solid var(--line);background:var(--s1)}
   </div>
 </main>
 
-<footer><div class="wrap foot"><span>The Foundations of Pathophysiology, by Shumiile J. Chishty</span><nav aria-label="Footer"><a href="./">Home</a><a href="./#shop">Booklets</a><a href="anki.html">Study Hub</a><a href="./#contact">Contact</a></nav></div></footer>
+<footer><div class="wrap foot"><span>The Foundations of Pathophysiology, by Shumiile J. Chishty</span><nav aria-label="Footer"><a href="./">Home</a><a href="./#shop">Resources</a><a href="anki.html">Study Hub</a><a href="./#contact">Contact</a></nav></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="track.js"></script>
