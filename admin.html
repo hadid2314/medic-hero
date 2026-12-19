@@ -365,15 +365,37 @@ async function upload(file){
 }
 
 /* ---------- insights ---------- */
+// Until the counting script (supabase/analytics.sql) has been run in Supabase, add the numbers up here from the raw page views.
+async function countByHand(days){
+  const s = { views:0, visits:null, by_day:[], by_path:[], by_ref:[], by_device:[], subs:0, new_subs:0, unread:0 };
+  try{
+    const since = new Date(Date.now() - days * 864e5).toISOString(), rows = [];
+    for(let from = 0; from < 20000; from += 1000){
+      const { data, error } = await sb.from("views").select("path,created_at").gte("created_at", since).order("created_at").range(from, from + 999);
+      if(error || !data) break; rows.push(...data); if(data.length < 1000) break;
+    }
+    const day = {}, path = {};
+    rows.forEach(r => { const d = new Date(r.created_at).toLocaleDateString("en-CA"); day[d] = (day[d] || 0) + 1; path[r.path] = (path[r.path] || 0) + 1; });
+    s.views = rows.length;
+    s.by_day = Object.entries(day).map(([d, n]) => ({ day:d, views:n }));
+    s.by_path = Object.entries(path).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([p, n]) => ({ path:p, n }));
+    const [all, fresh, unread] = await Promise.all([
+      sb.from("subscribers").select("*", { count:"exact", head:true }),
+      sb.from("subscribers").select("*", { count:"exact", head:true }).gte("created_at", since),
+      sb.from("messages").select("*", { count:"exact", head:true }).eq("is_read", false)]);
+    s.subs = all.count || 0; s.new_subs = fresh.count || 0; s.unread = unread.count || 0;
+  }catch(e){}
+  return s;
+}
 async function loadInsights(){
   const days = parseInt($("#range").value, 10);
   const { data, error } = await sb.rpc("views_summary", { days });
-  const s = error || !data ? { views:0, visits:0, by_day:[], by_path:[], by_ref:[], by_device:[], subs:0, new_subs:0, unread:0 } : data;
+  const counted = !error && !!data, s = counted ? data : await countByHand(days);
   const byDay = Object.fromEntries(s.by_day.map(r => [r.day, r.views]));
   const keys = Array.from({length:days}, (_, i) => { const t = new Date(); t.setDate(t.getDate() - (days - 1 - i)); return t.toLocaleDateString("en-CA"); });
   const vals = keys.map(k => byDay[k] || 0), max = Math.max(1, ...vals);
-  $("#iViews").textContent = s.views; $("#iVisits").textContent = s.visits; $("#iToday").textContent = vals[days - 1];
-  $("#iPer").textContent = s.visits ? (s.views / s.visits).toFixed(1) : "0";
+  $("#iViews").textContent = s.views; $("#iVisits").textContent = s.visits ?? "–"; $("#iToday").textContent = vals[days - 1];
+  $("#iPer").textContent = s.visits ? (s.views / s.visits).toFixed(1) : s.visits === null ? "–" : "0";
   $("#iSubs").textContent = s.subs; $("#iNewSubs").textContent = s.new_subs;
   $("#bars").innerHTML = vals.map((v, i) => `<div style="height:${v / max * 100}%" title="${keys[i]}: ${v}"></div>`).join("");
   $("#axA").textContent = keys[0];
