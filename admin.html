@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- security-head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://eilldlbssclhcooapxmt.supabase.co https://cdn.jsdelivr.net; frame-src https://open.spotify.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://payhip.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* anti-framing: stop other sites embedding this admin page */if(window.top!==window.self){document.documentElement.innerHTML="";window.top.location=window.self.location}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>Medic Hero admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,8 +102,9 @@ form{display:grid;gap:16px}
 .visit{border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}
 .visit span{color:var(--soft)}
 .notice{background:#FFF4D1;border:2px solid var(--marquee);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-weight:600}
-.gate{max-width:440px;margin:8vh auto;padding:0 16px}
+.gate{max-width:440px;margin:8vh auto;margin:8svh auto;padding:0 16px}
 </style>
+<link rel="stylesheet" href="/polish.css">
 </head>
 <body>
 
