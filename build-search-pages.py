@@ -281,7 +281,7 @@ Facts worth getting right:
 
 - [UKMLA Mnemonics booklets]({SITE}/ukmla-mnemonics.html): what is in each of the 13 booklets, prices and how to buy
 - [Study Hub for Anki]({SITE}/anki.html): what the add-on does, requirements, price and where the money goes
-- [The Foundations of Pathophysiology]({SITE}/atlas.html): a free pathophysiology atlas in private pilot, covering conditions on the UKMLA content map
+- [The Foundations of Pathophysiology]({SITE}/atlas.html): a free pathophysiology atlas, open as a pilot at https://atlas.shumiile.com, covering conditions on the UKMLA content map
 
 ## About
 
