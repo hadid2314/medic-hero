@@ -270,7 +270,10 @@
 <script>
 const SB_URL = "https://eilldlbssclhcooapxmt.supabase.co";
 const SB_KEY = "sb_publishable_tViO-C9zdgKKgljn9vRkQg_TR3ZVqLQ";
-const sb = window.supabase.createClient(SB_URL, SB_KEY);
+// The sign-in runs without the browser's tab lock: a lock left behind by another tab could make Sign in hang forever.
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { lock: (name, wait, fn) => fn() } });
+// Give up on a step that never answers, so the page can say so instead of sitting there.
+const within = (p, secs) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timeout")), secs * 1000))]);
 const SITE_URL = location.origin + location.pathname.replace(/admin\.html$/, "");
 const GEN = {episode:"Weekly Episode",medicine:"Medicine",travel:"Travel",reviews:"Reviews",fragrance:"Fragrance",unique:"The Unique Ting",business:"Business",languages:"Languages",magic:"Magic",art:"Art",photography:"Photography",videography:"Videography"};
 const GENRE_OPTS = Object.entries(GEN).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
@@ -283,12 +286,16 @@ const copy = async (text, el, ok) => { try{ await navigator.clipboard.writeText(
 let posts = [], books = [], subs = [], editPost = null, editBook = null, coverUrl = "", fileUrl = "", uid = 0;
 
 /* ---------- sign in ---------- */
+const trouble = e => { $("#gate").hidden = false;
+  say($("#gateMsg"), e && e.message === "timeout" ? "No answer from the login service. Check your connection and try again." : "Something went wrong signing in: " + (e && e.message || "unknown error") + ". Try again.", "bad"); };
 async function boot(){
-  const { data:{ session } } = await sb.auth.getSession();
-  if(session) enter(); else $("#gate").hidden = false;
+  try{
+    const { data:{ session } } = await within(sb.auth.getSession(), 8);
+    if(session) await enter(); else $("#gate").hidden = false;
+  }catch(e){ $("#gate").hidden = false; }
 }
 async function enter(){
-  const { data, error } = await sb.rpc("is_admin");
+  const { data, error } = await within(sb.rpc("is_admin"), 15);
   if(error){ $("#gate").hidden = false; return say($("#gateMsg"), "The database isn't set up yet. Run the setup script in Supabase first.", "bad"); }
   if(!data){ await sb.auth.signOut(); $("#gate").hidden = false; return say($("#gateMsg"), "That login isn't the site owner's, so it can't open the admin.", "bad"); }
   const { data:{ user } } = await sb.auth.getUser(); $("#whoami").textContent = user?.email || "";
@@ -297,9 +304,14 @@ async function enter(){
 const redirect = () => ({ emailRedirectTo: location.origin + location.pathname });
 $("#signForm").addEventListener("submit", async e => {
   e.preventDefault(); say($("#gateMsg"), "Signing in...");
-  const { error } = await sb.auth.signInWithPassword({ email:$("#email").value.trim(), password:$("#password").value });
-  if(error) return say($("#gateMsg"), error.message === "Email not confirmed" ? "Open the confirm link in your email first, then sign in." : "That email and password didn't match. Try again.", "bad");
-  say($("#gateMsg"), ""); enter();
+  const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true;
+  try{
+    const { error } = await within(sb.auth.signInWithPassword({ email:$("#email").value.trim(), password:$("#password").value }), 15);
+    if(error) return say($("#gateMsg"), error.message === "Email not confirmed" ? "Open the confirm link in your email first, then sign in."
+      : /invalid login/i.test(error.message) ? "That email and password didn't match. Try again, or press Forgot my password." : "Sign in failed: " + error.message, "bad");
+    say($("#gateMsg"), "Signed in. Opening the admin..."); await enter();
+  }catch(err){ trouble(err); }
+  finally{ btn.disabled = false; }
 });
 $("#createBtn").addEventListener("click", async () => {
   if(!$("#signForm").reportValidity()) return;
